@@ -377,11 +377,16 @@ body.open .glyph-bars span:last-child {
    smoked glass, where white ink reads cleanly.
    Tapping it opens or closes the keel drawer (the site menu).
 
+   NO HOVER EFFECT on the wordmark — it keeps its tooltip label
+   and pointer cursor, but never changes appearance under the
+   mouse (per order).
+
    THE SIGIL — image/ZERO-ICON-z_clear.png rides to the LEFT of
-   the name (.wordmark-icon), sized in em so it scales with the
-   text. Decorative: alt is empty in index.html, so screen
-   readers read only the name. File must exist in image/ with
-   that exact spelling (zero in ZER0, lowercase z).
+   the name (.wordmark-icon), sized to DOUBLE the helm icon
+   size (helm glyphs are 18–20px, so the sigil stands at 36px).
+   Decorative: alt is empty in index.html, so screen readers
+   read only the name. File must exist in image/ with that
+   exact spelling (zero in ZER0, lowercase z).
    ============================================================ */
 #mark {
   position: fixed;
@@ -398,12 +403,11 @@ body.open .glyph-bars span:last-child {
   border: 0;
   padding: 0;
   font-family: inherit;
-  transition: opacity .4s ease;
   display: flex;                   /* sigil + name on one baseline row */
-  align-items: center;
+  align-items: center;             /* the name centers to the sigil */
+  flex-wrap: wrap;                 /* lets the underline drop to its own line */
   gap: .55em;
 }
-#mark:hover { opacity: .82; }
 #mark::after {
   content: "";
   display: block;
@@ -414,10 +418,10 @@ body.open .glyph-bars span:last-child {
 }
 
 /* The sigil image inside the wordmark.
-   height 1.3em ≈ word height plus a breath of the underline.
-   Adjust the em value here to resize the icon. */
+   height 36px = double the helm icon size. Adjust this one
+   number to resize the sigil. */
 .wordmark-icon {
-  height: 1.3em;
+  height: 36px;
   width: auto;
   flex: 0 0 auto;
   display: block;

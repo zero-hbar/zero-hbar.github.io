@@ -29,9 +29,9 @@
   <!-- one-time gesture hint + the wordmark (also the drawer's door).
        The wordmark carries the site sigil to its left:
          image/ZERO-ICON-z_clear.png — decorative, alt left empty,
-         sized by CSS (.wordmark-icon in style.css) in em units so
-         it scales with the text. File must exist in image/ with
-         this exact spelling. -->
+         sized by CSS (.wordmark-icon in style.css) in px so it
+         scales with the helm icons. File must exist in image/
+         with this exact spelling. -->
   <div id="hint">drag · flick · drift</div>
   <button id="mark" aria-label="A Worthless Endeavor — open site menu"
           title="Open site menu"
@@ -51,7 +51,8 @@
          The isometric diamond, drawn at the field's own angle.
        ============================================================ -->
   <div id="hud">
-    <button id="menuBtn" class="hud-btn" aria-expanded="false" aria-label="Menu">
+    <button id="menuBtn" class="hud-btn" aria-expanded="false"
+            aria-label="Menu" title="Menu">
       <span class="glyph-bars"><span></span><span></span></span>
     </button>
 
