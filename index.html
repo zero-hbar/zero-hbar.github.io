@@ -1,30 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>worthless website</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="images/favicon1.ico.png"> <!-- Link to the favicon -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A WORTHLESS ENDEAVOR</title>
+
+<!-- ============================================================
+     THE FAVICON — shown in browser tabs and bookmarks.
+     File lives at: image/favicon.png
+     ============================================================ -->
+<link rel="icon" type="image/png" href="image/favicon.png">
+
+<!-- ============================================================
+     PRELOADS — the two HUD button faces are warmed the moment
+     the page loads, so the menu button swaps instantly between
+     its open and closed faces (no flicker on first open).
+     Both live in: image/
+       ZER0_Hud.png .... the CLOSED face (opens the Archive)
+       ZER0X_HUD.png ... the OPEN face (closes the Archive)
+     Both carry their transparency burned into the files
+     (native 60%); the code never adjusts their opacity.
+     ============================================================ -->
+<link rel="preload" as="image" href="image/ZER0_HUD.png">
+<link rel="preload" as="image" href="image/ZER0X_HUD.png">
+
+<!-- THE SHARED STYLESHEET — every page of the site loads this. -->
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="color-container"></div>
 
-    <!-- Navigation Button -->
-    <img id="nav-button" src="images/ZERO-ICON-z_clear.png" alt="Navigation Button">
+  <!-- THE ARTWORK. Everything drawn lives on this one canvas:
+       stars painted first (behind), diamonds painted second (front).
+       The star plate is loaded from: image/ZER0_Stars.png
+       It is the centerpiece of the site, so it carries a spoken
+       description for screen readers — a visitor who cannot see it
+       should be able to picture it in the mind's eye. Edit the
+       aria-label freely; keep the picture vivid and true. -->
+  <canvas id="field" role="img"
+    aria-label="Generative artwork: an endless field of flat-colored diamonds drifting diagonally across a deep black sky. The diamonds slowly change hue as they travel, like light shifting through a prism. Behind them, stars harvested from a real astrophotograph stream past at three depths of sky — distant stars nearly still, nearer stars gliding — while many of them gently shimmer, the way stars tremble through atmosphere. Ambient sound, when enabled, is the deep hum of space. The field responds to being dragged, and its constant motion can be paused with the lowest round button."></canvas>
 
-    <!-- Navigation Menu -->
-    <div id="nav-menu">
-        <ul>
-            <!-- Example menu items, you can add more later -->
-            <li><a href="#Worthless">Worthless</a></li>
-            <li><a href="#Worthless">More Worthless</a></li>
-            <li><a href="#Worthless">Inconsequntial</a></li>
-        </ul>
+  <!-- one-time gesture hint + the wordmark (also the drawer's door) -->
+  <div id="hint">drag · flick · drift</div>
+  <button id="mark" aria-label="A Worthless Endeavor — open site menu"
+          title="Open site menu"
+          aria-expanded="false">A Worthless Endeavor</button>
+
+  <!-- ============================================================
+       THE THREE-BUTTON HELM — each button carries both an
+       aria-label (for screen readers) and a title (hover label).
+
+       MENU (top): an IMAGE button. Its two faces are PNG files
+         in image/ (ZER0_Hud.png closed / ZER0X_HUD.png open),
+         swapped purely by CSS from the body.open class. Their
+         transparency is native to the files — never set opacity
+         on these images.
+       SOUND (middle): solid glass button, fill locked at 60%.
+       MOTION (bottom): solid glass button, fill locked at 60%.
+         The isometric diamond, drawn at the field's own angle.
+       ============================================================ -->
+  <div id="hud">
+    <button id="menuBtn" class="hud-img-btn"
+            aria-label="Open or close the Archive"
+            title="Open or close the Archive"
+            aria-expanded="false">
+      <img class="face-default" src="image/ZER0_Hud.png" alt="">
+      <img class="face-active"  src="image/ZER0X_HUD.png" alt="">
+    </button>
+
+    <button id="soundBtn" class="hud-btn" aria-label="Play or silence the deep-field audio"
+            title="Play / silence the deep-field audio"
+            aria-pressed="false">
+      <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <!-- speaker body -->
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+                 fill="currentColor" stroke="none"></polygon>
+        <!-- sound waves: shown while listening (CSS-driven) -->
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+        <path class="waves" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"></path>
+        <!-- mute slash: shown while muted (CSS-driven) -->
+        <line class="slash" x1="15" y1="9" x2="21" y2="15"></line>
+        <line class="slash" x1="21" y1="9" x2="15" y2="15"></line>
+      </svg>
+    </button>
+
+    <button id="motionBtn" class="hud-btn" aria-label="Pause or resume the field's motion"
+            title="Pause / resume the drifting of the field"
+            aria-pressed="false">
+      <svg id="motionIcon" width="20" height="20" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <!-- the isometric diamond, tilted to the field's own
+             weave angle (26.565°) so it matches the squares -->
+        <polygon points="12 7.5  21 12  12 16.5  3 12"
+                 transform="rotate(-26.565 12 12)"></polygon>
+        <!-- the X struck through it: shown while travel is paused -->
+        <g class="xmark">
+          <line x1="9"    y1="9"    x2="15"  y2="15"></line>
+          <line x1="15"   y1="9"    x2="9"   y2="15"></line>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Full-page smoked-glass pane, shown while the Archive is open. -->
+  <div id="glass" aria-hidden="true"></div>
+
+  <!-- The white Archive: statement, then three equal sections. -->
+  <section id="panel" role="dialog" aria-label="The Archive">
+    <div class="inner">
+
+      <header class="statement">
+        <h1>The Archive</h1>
+        <p>A white room suspended in an endless lattice. Beyond these walls the diamonds march their slow diagonal while the stars of ZERO HOUR stream straight across — your own photograph, stratified into three depths of sky, some of them shimmering through atmosphere, none of them hurrying.</p>
+        <p>Within these walls: the record of the journey. What was seen, what was pressed, and what was written down before it could be forgotten.</p>
+      </header>
+
+      <hr class="break">
+
+      <section aria-label="Photographs">
+        <h2>Photographs</h2>
+        <p>Plates of the night sky and the world under it. The select few that earned their place in the vault — each shown as a viewing copy, the originals reserved for the printer's hands.</p>
+        <p><em>Gallery contents to come.</em></p>
+      </section>
+
+      <hr class="break">
+
+      <section aria-label="Printmaking">
+        <h2>Printmaking</h2>
+        <p>The physical descendants of the plates — editions pressed, numbered, and offered through outside services. A print is the journey made tangible; its value is for others to find.</p>
+        <p><em>Editions and purchase links to come.</em></p>
+      </section>
+
+      <hr class="break">
+
+      <section aria-label="Written Words">
+        <h2>Written Words</h2>
+        <p>Logs, scrolls, and entries — the knowledge gathered between endeavors. The part of the cargo that is never worthless, because it is the only cargo carried forward.</p>
+        <p><em>Entries to come.</em></p>
+      </section>
+
+      <div class="placeholder-note">A Worthless Endeavor · structure only · content to come</div>
     </div>
-    <!-- Hedera Button -->
-    <img id="hedera-button" src="images/Hedera-Icon-Dark.png" alt="External Link Button" onclick="window.open('https://www.hedera.com')">
+  </section>
 
-    <script src="script.js"></script>
+  <!-- ============================================================
+       THE KEEL DRAWER — legal links + copyright, in smoked glass.
+       The links now lead to the markdown reader (post.html), which
+       renders .md files from the posts/ folder:
+         posts/privacy.md  →  post.html?page=privacy
+         posts/legal.md    →  post.html?page=legal
+       Drop your two legal notices (and any creative writing) into
+       posts/ as plain .md files — no code changes needed.
+       ============================================================ -->
+  <aside id="drawer" aria-label="Site menu">
+    <div class="inner-drawer">
+      <div class="links">
+        <a href="post.html?page=privacy">Privacy Notice</a>
+        <a href="post.html?page=legal">Legal Notice</a>
+      </div>
+      <div class="copyright">&copy; 2026 A Worthless Endeavor &middot; All Rights Reserved</div>
+    </div>
+  </aside>
+
+<!-- THE SHARED SCRIPT — field engine + markdown reader.
+     Every page of the site loads this; each feature wakes only
+     when it finds its own elements (see SECTION 8 inside). -->
+<script src="script.js"></script>
 </body>
 </html>

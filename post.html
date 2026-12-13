@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A WORTHLESS ENDEAVOR</title>
+
+<!-- ============================================================
+     THE MARKDOWN READER PAGE
+
+     HOW TO USE (no code changes ever needed):
+       1. Save any piece of writing as a plain .md file in the
+          posts/ folder. Example: posts/privacy.md
+       2. Link to it anywhere on the site as:
+          post.html?page=privacy
+          (the file's name, without the .md)
+       3. The page fetches posts/<name>.md, converts the
+          markdown to HTML, and lays it out in the #post article.
+
+     Already wired: the landing page's drawer links
+       post.html?page=privacy  → posts/privacy.md
+       post.html?page=legal    → posts/legal.md
+     Drop the two legal notices in as .md files and they go live.
+
+     SECURITY NOTE: posts are fetched from the same site only —
+     the reader never loads a file from another domain. Page
+     names are scrubbed to letters/numbers/dashes/dots so the
+     URL can't be pointed outside the posts/ folder.
+     ============================================================ -->
+
+<!-- Favicon, same image as the landing. -->
+<link rel="icon" type="image/png" href="image/favicon.png">
+
+<!-- The shared stylesheet — same skin as the landing page. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="prose-page">
+
+  <!-- Top bar: the site's name on the left, the way home on
+       the right. One shared voice of type throughout. -->
+  <header class="page-head">
+    <span class="page-title">A Worthless Endeavor</span>
+    <a class="page-back" href="index.html">&larr; Return to the Field</a>
+  </header>
+
+  <!-- The article. script.js (SECTION 8) fills this with the
+       rendered markdown, prefixed by a meta line naming the
+       source file. If a post is missing or unreadable, a plain
+       fallback message appears here instead. -->
+  <article id="post" class="loading" aria-live="polite">
+    <p>Loading&hellip;</p>
+  </article>
+
+<!-- The shared script. On this page it skips the field engine
+     (no canvas present) and runs only the markdown reader. -->
+<script src="script.js"></script>
+</body>
+</html>

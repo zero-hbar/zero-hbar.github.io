@@ -1,76 +1,539 @@
-body {
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
+/* ============================================================
+   A WORTHLESS ENDEAVOR — style.css
+   THE SHARED STYLESHEET — every page of the site loads this.
+
+   STRUCTURE OF THIS FILE:
+     SITE MAP ......... the layers and players, bottom to top
+     PAGE TYPES ....... which elements appear on which page
+     TUNING DIALS .... root variables a non-coder can adjust
+     FIELD & SKY ...... the canvas artwork
+     OVERLAYS ......... glass pane, Archive, drawer
+     HUD BUTTONS ...... the three helm buttons
+     WORDMARK ......... the legal signature, bottom-left
+     PROSE PAGE ....... shared styling for future content pages
+     POST (markdown) .. the reader page for .md posts
+     ACCESSIBILITY .... reduced-motion & high-contrast support
+   ============================================================ */
+
+/* ============================================================
+   SITE MAP — visual layers, bottom to top (landing page):
+
+     canvas #field ............ the artwork: black void, three
+                                 bands of parallax stars, the
+                                 drifting colored diamonds.
+     #glass ................... full-page smoked-glass pane
+                                 shown while the Archive is open.
+     #panel ................... the white Archive interior.
+                                 It stops ABOVE the wordmark so
+                                 the two never overlap; the glass
+                                 pane still covers everything.
+     #drawer .................. bottom tray (legal links),
+                                 made of the same smoked glass.
+     #hud, #mark, #hint ....... always-on-top controls.
+
+   PAGE TYPES:
+     index.html ... everything above (the field + overlays)
+     post.html .... #hud (three helm buttons, no canvas), a
+                    back-to-field link, and the #post article
+                    (rendered markdown).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   TUNING DIALS — the handful of numbers a non-coder might
+   reasonably want to touch. Names are plain on purpose.
+
+     --halo ........ width of the glass frame around the Archive
+     --keel-gap ..... clearance between Archive and wordmark
+     --hud-fill ..... the background fill of the round glass
+                      buttons. LOCKED AT 60% per launch order —
+                      the HUD PNG files carry their own native
+                      transparency and are never given opacity
+                      or background here.
+     --ease-bloom ... the "feel" (easing curve) of open/close
+                      animations
+   ------------------------------------------------------------ */
+:root {
+  --halo: 14px;
+  --keel-gap: 64px;
+  --hud-fill: rgba(0, 0, 0, .6);
+  --ease-bloom: cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 768px) { :root { --halo: 4.5%; } }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;                 /* the field handles all scrolling */
+  background: #000;                 /* true black — the void behind all */
+  font-family: "Georgia", "Times New Roman", serif;
+  -webkit-tap-highlight-color: transparent;  /* no gray flash on phone taps */
 }
 
-#color-container {
-    width: 100%;
-    height: 100%;
-    transition: background-color 2s ease; /* Transition for smooth color change */
-    text-align: center; /* Center align text */
-    font-size: 27px; /* Adjust font size as needed */
+/* ------------------------------------------------------------
+   PROSE-PAGE MODE — any page with <body class="prose-page">
+   (currently post.html) skips the field entirely: normal
+   scrolling, dark-sky background instead of pure void.
+   Add that class to the <body> tag to turn any future page
+   into a scrolling prose page.
+   ------------------------------------------------------------ */
+body.prose-page { overflow: auto; }
+
+/* ============================================================
+   FIELD & SKY — the canvas artwork
+   One canvas holds the void, the star sky and the diamonds.
+   The field behind the Archive glass is NOT dimmed or slowed —
+   the glass alone does the veiling.
+   ============================================================ */
+#field {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  cursor: grab;                    /* hints "you can drag this" */
+  touch-action: none;              /* finger drags the field, not the page */
+}
+#field:active { cursor: grabbing; }
+
+/* ============================================================
+   OVERLAYS — the glass pane, the white Archive, the drawer
+   ============================================================ */
+
+/* THE FULL-PAGE GLASS PANE — shown while the Archive is open:
+   one sheet of smoked glass covering the ENTIRE viewport, the
+   same material as the drawer. The wordmark sits ON this glass
+   (its ink stays brilliant white against it). It blooms in
+   slightly before the white interior: glass laid down first,
+   then the paper pressed on. */
+#glass {
+  position: fixed;
+  inset: 0;                        /* full-bleed: covers the whole page */
+  z-index: 4;                      /* beneath the Archive, above the field */
+  background: rgba(0, 0, 0, .25);  /* smoked glass: 75% transparent */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .65s var(--ease-bloom), opacity .4s ease;
+}
+body.open #glass { transform: scale(1); opacity: 1; }
+@supports not (backdrop-filter: blur(10px)) {
+  /* Older browsers can't blur what's behind — deepen the tint
+     so the veil still reads as glass. */
+  #glass { background: rgba(0, 0, 0, .55); }
 }
 
-/* Navigation Button */
-#nav-button {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    width: 40px; /* Adjust width as needed */
-    height: 40px; /* Adjust height as needed */
-    cursor: pointer; /* Change cursor to pointer for better UX */
-    background-color: transparent;
-    z-index: 1000; /* Ensure the button is always on top */
+/* THE WHITE ARCHIVE — opens from the menu button; interior has a
+   statement and three equal sections parted by hairline breaks.
+
+   LAYOUT GUARD: the bottom edge sits var(--keel-gap) above the
+   wordmark's territory, so the white room NEVER overlaps the
+   legal signature — the smoked glass fills the strip between
+   them instead. */
+#panel {
+  position: fixed;
+  z-index: 5;
+  top: var(--halo);
+  left: var(--halo);
+  right: var(--halo);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--keel-gap));
+  background: #fdfdfb;
+  border-radius: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform .65s var(--ease-bloom) .04s,
+              opacity .45s ease .04s,
+              border-radius .65s var(--ease-bloom);
+  box-shadow: 0 10px 60px rgba(0,0,0,.55);
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 768px) { #panel { border-radius: 26px; } }
+body.open #panel { transform: scale(1); opacity: 1; }
+
+/* Inside of the Archive: statement, then three EQUAL sections
+   (Photographs / Printmaking / Written Words), each separated
+   by a full-width hairline so no section outranks another. */
+#panel .inner {
+  min-height: 100%;
+  padding: clamp(28px, 6vw, 72px);
+  max-width: 760px;
+  margin: 0 auto;
+}
+#panel .statement h1 {
+  font-size: clamp(1.9rem, 6vw, 3.4rem);
+  font-weight: normal;
+  letter-spacing: .06em;
+  color: #16161d;
+  margin-bottom: .6em;
+}
+#panel .statement p,
+#panel section p {
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  line-height: 1.75;
+  color: #44444e;
+  max-width: 52ch;
+  margin-bottom: 1em;
+}
+/* The hairline break between sections. */
+#panel .break {
+  border: 0;
+  border-top: 1px solid #d8d8d2;
+  margin: clamp(2.2em, 6vw, 3. helm) 0;
+  margin: clamp(2.2em, 6vw, 3.6em) 0;
+}
+#panel section h2 {
+  font-size: clamp(1.35rem, 3.6vw, 2rem);
+  font-weight: normal;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #16161d;
+  margin-bottom: .55em;
+}
+/* The small end note. Ink kept at #6b6b75 for AA contrast
+   (≥ 4.5:1 on white) — do not lighten it. */
+#panel .placeholder-note {
+  margin-top: 3.2em;
+  font-size:.html 7.82rem;
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #6b6b75;
 }
 
-/* Navigation Menu */
-#nav-menu {
-    position: absolute;
-    bottom: 0;
-    left: -253px; /* Start hidden off-screen */
-    width: 250px;
-    height: 25%; /* Adjust height to cover about 1/3 of the page */
-    background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent shadow with 30% opacity */
-    transition: left 0.3s ease; /* Smooth transition */
-    padding-top: 60px; /* Space for the button */
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5); /* Add shadow for depth */
+/* THE KEEL DRAWER — bottom tray of smoked glass, slid up/down
+   by tapping the wordmark. Links and copyright share one voice:
+   .72rem / .18em / uppercase. The links lead to post.html,
+   which renders .md files from the posts/ folder. */
+#drawer {
+  position: fixed;
+  z-index: 9;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, .25);  /* smoked glass: 75% transparent */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fdfdfb;
+  border-top: 11px solid rgba(255,255,255,.22);
+  border-top: 1px solid rgba(255,255,255,.22);
+  padding: 26px 24px calc(env(safe-area-inset-bottom, 0px) + 70px);
+  transform: translateY(102%);     /* parked below the screen */
+  transition: transform .5s var(--ease-bloom);
+}
+@supports not (backdrop-filter: blur(10px)) {
+  #drawer { background: rgba(0, 0, 0, .55); }
+}
+body.drawer-open #drawer { transform: translateY(0); }
+
+#drawer .inner-drawer {
+  max-width: 760px;
+  margin: 0 auto;
+}
+#drawer .links {
+  display: flex;
+  flex-direction: row;             /* side by side on desktop */
+  align-items: baseline;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+@media (max-width: 479px) {
+  #drawer .links { flex-direction: column; gap: 12px; }
+}
+#drawer a {
+  color: #fdfdfb;
+  href="posts/privacy.md";
+  color: #fdfdfb;
+  text-decoration: none;
+  font-size: .72rem;               /* one voice with the copyright */
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  width: fit-content;
+  border-bottom: 1px solid rgba(253,253,251,.35);
+  padding-bottom: 2px;
+  transition: border-color .25s ease, opacity .25s ease;
+}
+#drawer a:hover { border-color: #fdfdfb; opacity: .85; }
+
+#drawer .copyright {
+  margin-top: 18px;
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(253,253,251,.55);
 }
 
-#nav-menu ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
+/* ============================================================
+   HUD BUTTONS — the three-button helm
+
+   THE MENU BUTTON IS DIFFERENT: it is an IMAGE button (.hud-img-btn).
+   Its two faces are PNG files in image/, swapped purely by CSS
+   from the body.open class. The PNGs carry their transparency
+   NATIVELY (60%) — this stylesheet never sets opacity or
+   background on these images.
+
+   SOUND & MOTION (.hud-btn) are solid glass buttons with the
+   fill LOCKED AT 60% (--hud-fill). "Always 60%" per launch
+   order — no hover/open variants, no other values.
+   ============================================================ */
+#hud {
+  position: fixed;
+  z-index: 10;
+  top: calc(env(safe-area-inset-top, 0px) + 20px);
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
 }
 
-#nav-menu ul li {
-    padding: 8px 16px;
+/* Round button base shared by ALL helm buttons: size, shape,
+   placement. Visual fills live separately below so the "locked
+   at 60%" rule stays easy to enforce. */
+.hud-btn,
+.hud-img-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.4);
+  color: #fdfdfb;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.hud-btn:hover,
+.hud-img-btn:hover {
+  transform: scale(1.08);
+  border-color: rgba(255,255,255,.7);
 }
 
-#nav-menu ul li a {
-    color: white;
-    text-decoration: none;
-    display: block;
+/* Sound & motion buttons: solid glass, fill locked at 60%. */
+.hud-btn {
+  background: var(--hud-fill);     /* locked: rgba(0,0,0,.6) */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-/* Menu Active Class */
-#nav-menu.active {
-    left: 0; /* Move menu into view */
+/* THE MENU BUTTON (image button) — no background, no opacity:
+   the PNG's own transparency is the design. Faces swap via the
+   body.open class. If a face is blank, check the filename:
+   ZER0_Hud.png (closed) / ZER0X_HUD.png (open) — case matters. */
+.hud-img-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.hud-img-btn img {
+  width: 46px;
+  height: 46px;
+  display: block;
+}
+.hud-img-btn .face-active { display: none; }
+body.open .hud-img-btn .face-default { display: none; }
+body.open .hud-img-btn .face-active  { display: block; }
+
+/* FOCUS VISIBILITY — every helm button keeps a visible focus
+   ring for keyboard users. Never remove this block. */
+.hud-btn:focus-visible,
+.hud-img-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-/* Hedera Button */
-#hedera-button {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 40px;  /* Adjust the size as needed */
-    height: 40px; /* Adjust the size as needed */
-    cursor: pointer;
-    background-color: transparent;
-    z-index: 1000; /* Ensure the button is always on top */
+/* Sound button states — waves/slash swap driven by the
+   .listening class; fill stays locked at 60% throughout. */
+#soundIcon .waves { display: none; }
+#soundIcon .slash { display: inline; }
+#soundBtn.listening #soundIcon .waves { display: inline; }
+#soundBtn.listening #soundIcon .slash { display: none; }
+
+/* A faint halo confirms audio is live. */
+#soundBtn.listening {
+  border-color: rgba(160,190,255,.9);
+  ring: 0 0 12px;
+  box-shadow: 0 0 12px rgba(120,160,255,.35);
 }
 
+/* Motion button states — the diamond travels by default.
+   When paused (.motion-off), an X strikes the diamond.
+   Fill stays locked at 60% throughout. */
+#motionBtn .xmark { display: none; }
+#motionBtn.motion-off .xmark { display: inline; }
+
+/* ============================================================
+   THE WORDMARK, bottom-left
+   Brilliant white with a full-width underline — and it STAYS
+   brilliant white at all times, including while the Archive
+   is open. The white Archive stops above it (LAYOUT GUARD in
+   #panel above), so it always floats on the void or the
+   smoked glass, where white ink reads cleanly.
+   Tapping it opens or closes the keel drawer (the site menu).
+   ============================================================ */
+#mark {
+  position: fixed;
+  z-index: 10;                     /* rides above everything */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  left: 22px;
+  color: #ffffff;                  /* brilliant white, always */
+  font-size: .72rem;
+  letter-spacing: .5. 18em;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  user-select: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  transition: opacity .4s ease;
+}
+#mark:hover { opacity: .82; }
+#mark::after {
+  content: "";
+  display: block;
+  width: 100%;                     /* the whole name, edge to edge */
+  height: 1px;
+  background: currentColor;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   THE ONE-TIME GESTURE HINT — fades out on its own after ~9
+   seconds; never returns. Ink held at 70% opacity.
+   ============================================================ */
+#hint {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 58px);
+  color: rgba(253,253,251,.7);
+  font-size: .74rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  user-3select: none;
+  user-select: none;
+  pointer-events: none;
+  animation: hintFade 9s ease forwards;
+}
+@keyframes hintFade { 0%,55% { opacity: 1; } 85%,100% { opacity: 0; } }
+
+/* ============================================================
+   PROSE PAGE & POST (markdown) STYLING
+   post.html is the reader for .md posts (posts/*.md). Any
+   future content page adds <body class="prose-page"> and uses
+   these classes: .page-head (top bar), .page-back (return link),
+   #post (article), .post-meta (file name + timestamps).
+   ============================================================ */
+body.prose-page {
+  background: #0b0b12;            /* dark-sky ground, softer than void */
+  color: #e8e8ec;
+}
+
+/* Top bar shared by all prose pages. */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.2rem 22px 0;
+}
+.page-title {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fdfdfb;
+}
+.page-back {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fdfdfb;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(253,253,251,.35);
+  padding-bottom: 2px;
+  transition: border-color .25s ease;
+}
+.page-back:hover { border-color: #fdfdfb; }
+
+/* The article itself. */
+#post {
+  max-width: 52ch;
+  margin: 0 auto;
+  padding: 2.6rem 22px 6rem;
+  line-height: 1.85;
+  font-size: 1.02rem;
+}
+#post h1 {
+  font-weight: normal;
+  font-size: 1.9rem;
+  letter-spacing: .04em;
+  color: #fdfdfb;
+  margin: 0 0 1.4em;
+}
+#post h2 {
+  font-weight: normal;
+  font-size: 1.35rem;
+  letter-spacing: .08em;
+  color: #fdfdfb;
+  margin: 2.4em 0 .8em;
+}
+#post h3 {
+  font-weight: normal;
+  font-size: 1.12rem;
+  color: #fdfdfb;
+  margin: 2em 0 .7em;
+}
+#post p { margin-bottom: 1.15em; }
+#post ul, #post ol { margin: 0 0 1.15em 1.4em; }
+#post li { margin-bottom: .45em; }
+#post hr {
+  border: 0;
+  border-top: 1px solid rgba(253,253,251,.25);
+  margin: 2.8em 0;
+}
+#post em { color: #cfcfcf; }
+#post strong { color: #fdfdfb; }
+#post blockquote {
+  border-left: 2px solid rgba(253,253,251,.3);
+  padding-left: 1.2em;
+  margin: 0 0 1.2em;
+  color: #cfcfcf;
+}
+#post a {
+  color: #fdfdfb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Fallback styles while a post is loading, and for posts that
+   fail to load (typo in the URL, or file missing). */
+#post.loading { opacity: .45; }
+#post.error {
+  opacity: 1;
+  color: #c9c9d2;
+}
+#post .post-meta {
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #9a9aa4;
+  margin-bottom: 2.2em;
+}
+
+/* ============================================================
+   ACCESSIBILITY — users who ask the OS for reduced motion get
+   instant transitions and no hint. (The field's own travel is
+   handled separately in SECTION 5 of script.js — the motion
+   damper.) */
+@media (prefers-reduced-motion: reduce) {
+  #field, #glass, #_panel, #drawer, .hud-btn, .hud-img-btn {
+    transition-duration: .01s !important;
+  }
+  #hint { display: none; }
+}
