@@ -181,7 +181,7 @@
 
   if (soundBtn) {
     /* Probe each expected file quietly; failures are ignored. */
-    for (let i = 1; i <= 4; i++) {
+    for (let i = 1; i <= 6; i++) {
       const a = new Audio(`sounds/space-ambience-${i}.mp3`);
       a.loop = true;
       a.preload = 'none';          // nothing loads until ignition
