@@ -11,19 +11,6 @@
      ============================================================ -->
 <link rel="icon" type="image/png" href="image/favicon.png">
 
-<!-- ============================================================
-     PRELOADS — the two HUD button faces are warmed the moment
-     the page loads, so the menu button swaps instantly between
-     its open and closed faces (no flicker on first open).
-     Both live in: image/
-       ZER0_Hud.png .... the CLOSED face (opens the Archive)
-       ZER0X_HUD.png ... the OPEN face (closes the Archive)
-     Both carry their transparency burned into the files
-     (native 60%); the code never adjusts their opacity.
-     ============================================================ -->
-<link rel="preload" as="image" href="image/ZER0_HUD.png">
-<link rel="preload" as="image" href="image/ZER0X_HUD.png">
-
 <!-- THE SHARED STYLESHEET — every page of the site loads this. -->
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,32 +26,33 @@
   <canvas id="field" role="img"
     aria-label="Generative artwork: an endless field of flat-colored diamonds drifting diagonally across a deep black sky. The diamonds slowly change hue as they travel, like light shifting through a prism. Behind them, stars harvested from a real astrophotograph stream past at three depths of sky — distant stars nearly still, nearer stars gliding — while many of them gently shimmer, the way stars tremble through atmosphere. Ambient sound, when enabled, is the deep hum of space. The field responds to being dragged, and its constant motion can be paused with the lowest round button."></canvas>
 
-  <!-- one-time gesture hint + the wordmark (also the drawer's door) -->
+  <!-- one-time gesture hint + the wordmark (also the drawer's door).
+       The wordmark carries the site sigil to its left:
+         image/ZERO-ICON-z_clear.png — decorative, alt left empty,
+         sized by CSS (.wordmark-icon in style.css) in em units so
+         it scales with the text. File must exist in image/ with
+         this exact spelling. -->
   <div id="hint">drag · flick · drift</div>
   <button id="mark" aria-label="A Worthless Endeavor — open site menu"
           title="Open site menu"
-          aria-expanded="false">A Worthless Endeavor</button>
+          aria-expanded="false"><img src="image/ZERO-ICON-z_clear.png"
+          alt="" class="wordmark-icon">A Worthless Endeavor</button>
 
   <!-- ============================================================
        THE THREE-BUTTON HELM — each button carries both an
        aria-label (for screen readers) and a title (hover label).
 
-       MENU (top): an IMAGE button. Its two faces are PNG files
-         in image/ (ZER0_Hud.png closed / ZER0X_HUD.png open),
-         swapped purely by CSS from the body.open class. Their
-         transparency is native to the files — never set opacity
-         on these images.
+       MENU (top): a DRAWN button — two bars of ink that become an
+         X when the Archive is open (pure CSS, driven by the
+         body.open class; see .glyph-bars in style.css). No image
+         files involved.
        SOUND (middle): solid glass button, fill locked at 60%.
        MOTION (bottom): solid glass button, fill locked at 60%.
          The isometric diamond, drawn at the field's own angle.
        ============================================================ -->
   <div id="hud">
-    <button id="menuBtn" class="hud-img-btn"
-            aria-label="Open or close the Archive"
-            title="Open or close the Archive"
-            aria-expanded="false">
-      <img class="face-default" src="image/ZER0_Hud.png" alt="">
-      <img class="face-active"  src="image/ZER0X_HUD.png" alt="">
+    <button id="menuBtn" class="hud-btn" aria-expanded="false" aria-label="Menu">
+      <span class="glyph-bars"><span></span><span></span></span>
     </button>
 
     <button id="soundBtn" class="hud-btn" aria-label="Play or silence the deep-field audio"
@@ -149,7 +137,7 @@
 
   <!-- ============================================================
        THE KEEL DRAWER — legal links + copyright, in smoked glass.
-       The links now lead to the markdown reader (post.html), which
+       The links lead to the markdown reader (post.html), which
        renders .md files from the posts/ folder:
          posts/privacy.md  →  post.html?page=privacy
          posts/legal.md    →  post.html?page=legal

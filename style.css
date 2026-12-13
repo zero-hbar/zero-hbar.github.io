@@ -46,9 +46,7 @@
      --keel-gap ..... clearance between Archive and wordmark
      --hud-fill ..... the background fill of the round glass
                       buttons. LOCKED AT 60% per launch order —
-                      the HUD PNG files carry their own native
-                      transparency and are never given opacity
-                      or background here.
+                      all three helm buttons share it.
      --ease-bloom ... the "feel" (easing curve) of open/close
                       animations
    ------------------------------------------------------------ */
@@ -180,7 +178,6 @@ body.open #panel { transform: scale(1); opacity: 1; }
 #panel .break {
   border: 0;
   border-top: 1px solid #d8d8d2;
-  margin: clamp(2.2em, 6vw, 3. helm) 0;
   margin: clamp(2.2em, 6vw, 3.6em) 0;
 }
 #panel section h2 {
@@ -195,7 +192,6 @@ body.open #panel { transform: scale(1); opacity: 1; }
    (≥ 4.5:1 on white) — do not lighten it. */
 #panel .placeholder-note {
   margin-top: 3.2em;
-  font-size:.html 7.82rem;
   font-size: .82rem;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -216,7 +212,6 @@ body.open #panel { transform: scale(1); opacity: 1; }
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #fdfdfb;
-  border-top: 11px solid rgba(255,255,255,.22);
   border-top: 1px solid rgba(255,255,255,.22);
   padding: 26px 24px calc(env(safe-area-inset-bottom, 0px) + 70px);
   transform: translateY(102%);     /* parked below the screen */
@@ -243,8 +238,6 @@ body.drawer-open #drawer { transform: translateY(0); }
 }
 #drawer a {
   color: #fdfdfb;
-  href="posts/privacy.md";
-  color: #fdfdfb;
   text-decoration: none;
   font-size: .72rem;               /* one voice with the copyright */
   letter-spacing: .18em;
@@ -267,15 +260,20 @@ body.drawer-open #drawer { transform: translateY(0); }
 /* ============================================================
    HUD BUTTONS — the three-button helm
 
-   THE MENU BUTTON IS DIFFERENT: it is an IMAGE button (.hud-img-btn).
-   Its two faces are PNG files in image/, swapped purely by CSS
-   from the body.open class. The PNGs carry their transparency
-   NATIVELY (60%) — this stylesheet never sets opacity or
-   background on these images.
+   ALL THREE BUTTONS ARE DRAWN (no image files involved):
 
-   SOUND & MOTION (.hud-btn) are solid glass buttons with the
-   fill LOCKED AT 60% (--hud-fill). "Always 60%" per launch
-   order — no hover/open variants, no other values.
+   MENU (top): two bars of ink (.glyph-bars) that rotate into
+     an X when the Archive is open — driven by the body.open
+     class, pure CSS.
+   SOUND (middle): speaker icon; waves/slash swap driven by the
+     .listening class.
+   MOTION (bottom): isometric diamond tilted to the field's own
+     weave angle (26.565°); an X strikes it when paused, driven
+     by the .motion-off class.
+
+   All three share the round glass base: fill LOCKED AT 60%
+   (--hud-fill) per launch order — no hover/open variants, no
+   other values. Glyph ink is #fdfdfb; only the glass changes.
    ============================================================ */
 #hud {
   position: fixed;
@@ -291,8 +289,7 @@ body.drawer-open #drawer { transform: translateY(0); }
 /* Round button base shared by ALL helm buttons: size, shape,
    placement. Visual fills live separately below so the "locked
    at 60%" rule stays easy to enforce. */
-.hud-btn,
-.hud-img-btn {
+.hud-btn {
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -304,41 +301,50 @@ body.drawer-open #drawer { transform: translateY(0); }
   place-items: center;
   transition: transform .25s ease, border-color .25s ease;
 }
-.hud-btn:hover,
-.hud-img-btn:hover {
+.hud-btn:hover {
   transform: scale(1.08);
   border-color: rgba(255,255,255,.7);
 }
 
-/* Sound & motion buttons: solid glass, fill locked at 60%. */
+/* Solid glass, fill locked at 60%. */
 .hud-btn {
   background: var(--hud-fill);     /* locked: rgba(0,0,0,.6) */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
-/* THE MENU BUTTON (image button) — no background, no opacity:
-   the PNG's own transparency is the design. Faces swap via the
-   body.open class. If a face is blank, check the filename:
-   ZER0_Hud.png (closed) / ZER0X_HUD.png (open) — case matters. */
-.hud-img-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-}
-.hud-img-btn img {
-  width: 46px;
-  height: 46px;
+/* THE MENU BUTTON'S GLYPH — two bars of ink that become an X
+   while the Archive is open. Geometry only; swap is driven by
+   the body.open class set by script.js. */
+.glyph-bars {
+  position: relative;
+  width: 18px;
+  height: 12px;
   display: block;
 }
-.hud-img-btn .face-active { display: none; }
-body.open .hud-img-btn .face-default { display: none; }
-body.open .hud-img-btn .face-active  { display: block; }
+.glyph-bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fdfdfb;             /* glyph ink — matches all glyphs */
+  transition: transform .3s ease, top .3s ease;
+}
+.glyph-bars span:first-child { top: 2px; }
+.glyph-bars span:last-child  { top: 8px; }
+
+body.open .glyph-bars span:first-child {
+  top: 5px;
+  transform: rotate(45deg);
+}
+body.open .glyph-bars span:last-child {
+  top: 5px;
+  transform: rotate(-45deg);
+}
 
 /* FOCUS VISIBILITY — every helm button keeps a visible focus
    ring for keyboard users. Never remove this block. */
-.hud-btn:focus-visible,
-.hud-img-btn:focus-visible {
+.hud-btn:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
@@ -353,7 +359,6 @@ body.open .hud-img-btn .face-active  { display: block; }
 /* A faint halo confirms audio is live. */
 #soundBtn.listening {
   border-color: rgba(160,190,255,.9);
-  ring: 0 0 12px;
   box-shadow: 0 0 12px rgba(120,160,255,.35);
 }
 
@@ -371,6 +376,12 @@ body.open .hud-img-btn .face-active  { display: block; }
    #panel above), so it always floats on the void or the
    smoked glass, where white ink reads cleanly.
    Tapping it opens or closes the keel drawer (the site menu).
+
+   THE SIGIL — image/ZERO-ICON-z_clear.png rides to the LEFT of
+   the name (.wordmark-icon), sized in em so it scales with the
+   text. Decorative: alt is empty in index.html, so screen
+   readers read only the name. File must exist in image/ with
+   that exact spelling (zero in ZER0, lowercase z).
    ============================================================ */
 #mark {
   position: fixed;
@@ -379,7 +390,6 @@ body.open .hud-img-btn .face-active  { display: block; }
   left: 22px;
   color: #ffffff;                  /* brilliant white, always */
   font-size: .72rem;
-  letter-spacing: .5. 18em;
   letter-spacing: .18em;
   text-transform: uppercase;
   user-select: none;
@@ -389,6 +399,9 @@ body.open .hud-img-btn .face-active  { display: block; }
   padding: 0;
   font-family: inherit;
   transition: opacity .4s ease;
+  display: flex;                   /* sigil + name on one baseline row */
+  align-items: center;
+  gap: .55em;
 }
 #mark:hover { opacity: .82; }
 #mark::after {
@@ -398,6 +411,16 @@ body.open .hud-img-btn .face-active  { display: block; }
   height: 1px;
   background: currentColor;
   margin-top: 8px;
+}
+
+/* The sigil image inside the wordmark.
+   height 1.3em ≈ word height plus a breath of the underline.
+   Adjust the em value here to resize the icon. */
+.wordmark-icon {
+  height: 1.3em;
+  width: auto;
+  flex: 0 0 auto;
+  display: block;
 }
 
 /* ============================================================
@@ -415,7 +438,6 @@ body.open .hud-img-btn .face-active  { display: block; }
   font-size: .74rem;
   letter-spacing: .24em;
   text-transform: uppercase;
-  user-3select: none;
   user-select: none;
   pointer-events: none;
   animation: hintFade 9s ease forwards;
@@ -532,7 +554,7 @@ body.prose-page {
    handled separately in SECTION 5 of script.js — the motion
    damper.) */
 @media (prefers-reduced-motion: reduce) {
-  #field, #glass, #_panel, #drawer, .hud-btn, .hud-img-btn {
+  #field, #glass, #panel, #drawer, .hud-btn {
     transition-duration: .01s !important;
   }
   #hint { display: none; }
