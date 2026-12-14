@@ -289,7 +289,7 @@
     const PARALLAX_FAR  = 0.12;
     const MIN_BRIGHT    = 40;
     const MAX_PER_LAYER = 408;
-    const TWINKLE_CHANCE = 0.45;
+    const TWINKLE_CHANCE = 0.60;
 
     const layers = { near: [], mid: [], far: [] };
 
@@ -305,7 +305,7 @@
       if (Math.random() > TWINKLE_CHANCE)
         return { tw: 0, ts: 0, tp: 0, ts2: 0, tp2: 0 };
       return {
-        tw:  0.25 + Math.random() * 0.35,
+        tw:  0.35 + Math.random() * 0.4,
         ts:  2.0 + Math.random() * 5.0,
         tp:  Math.random() * Math.PI * 2,
         ts2: 1.3 + Math.random() * 3.5,
