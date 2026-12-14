@@ -36,7 +36,7 @@ Limited fair use of displayed works — for criticism, commentary, education, or
 
 ## Governing law
 
-This site and this notice are governed by the laws of **[JURISDICTION — e.g., the state/country where A WORTHLESS ENDEAVOR is established]**, without regard to conflict-of-law principles.
+This site and this notice are governed by the laws of **[OKLAHOMA - the state where A WORTHLESS ENDEAVOR is established]**, without regard to conflict-of-law principles.
 
 ## Copyright
 
