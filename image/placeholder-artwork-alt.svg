@@ -1,0 +1,51 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 800 600"
+  width="800"
+  height="600">
+
+  <!--
+    SECOND ARTWORK PLACEHOLDER
+
+    This blue-and-gold version makes it easy to see when the
+    category previews change between example works.
+
+    TO ADJUST:
+    - Change the first rectangle's fill for the background.
+    - Change the path's stroke for the diamond color.
+    - Edit the text below to change the visible label.
+  -->
+
+  <!-- Blue background. -->
+  <rect width="800" height="600" fill="#263d54" />
+
+  <!-- Subtle frame. -->
+  <rect
+    x="30"
+    y="30"
+    width="740"
+    height="540"
+    fill="none"
+    stroke="#91a6b8"
+    stroke-width="2" />
+
+  <!-- Gold diamond distinguishes this from the first placeholder. -->
+  <path
+    d="M400 145 L505 250 L400 355 L295 250 Z"
+    fill="none"
+    stroke="#e0bd75"
+    stroke-width="3" />
+
+  <!-- Visible label. -->
+  <text
+    x="400"
+    y="430"
+    fill="#f4eee2"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="24"
+    letter-spacing="4"
+    text-anchor="middle">
+    ARTWORK PLACEHOLDER 2
+  </text>
+
+</svg>

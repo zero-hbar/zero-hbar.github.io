@@ -957,3 +957,195 @@
     panel.scrollTop = Math.max(0, section.offsetTop - 24);
   });
 })();
+/* ============================================================
+   ARCHIVE CATEGORY PREVIEWS
+
+   WHAT THIS DOES:
+   - Loads artwork entries from artworks.json.
+   - Shows a thumbnail on each category card in the Archive.
+   - Periodically chooses another thumbnail from that category.
+   - Keeps previews still when reduced motion is requested.
+
+   HOW TO ADJUST THE ROTATION SPEED:
+   Change PREVIEW_INTERVAL below. The value is in milliseconds:
+     5000 = 5 seconds
+     8000 = 8 seconds
+    10000 = 10 seconds
+
+   HOW TO ADD OR REMOVE PREVIEWS:
+   Edit artworks.json. Each work's "category" must match its
+   card's data-category in index.html. The preview uses the
+   work's "thumbnail" path, or "image" if no thumbnail is set.
+
+   The timer only changes images while the Archive is open and
+   the browser tab is visible.
+   ============================================================ */
+
+(() => {
+  "use strict";
+
+  const CATALOG_PATH = "artworks.json";
+
+  /* Change this number to adjust time between preview changes. */
+  const PREVIEW_INTERVAL = 5000;
+
+  const cards = Array.from(
+    document.querySelectorAll(".category-card[data-category]")
+  );
+
+  /* Other pages do not have category cards. */
+  if (!cards.length) {
+    return;
+  }
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  /*
+    Only use ordinary web URLs for images. Relative paths in the
+    catalog are resolved relative to the current page.
+  */
+  function imageUrl(path) {
+    if (typeof path !== "string" || !path.trim()) {
+      return null;
+    }
+
+    try {
+      const url = new URL(path.trim(), window.location.href);
+
+      if (url.protocol !== "https:" && url.protocol !== "http:") {
+        return null;
+      }
+
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  /* Choose a random item from a nonempty array. */
+  function randomItem(items) {
+    return items[Math.floor(Math.random() * items.length)];
+  }
+
+  /*
+    For each card, keep a list of distinct image URLs.
+
+    If a category has at least two different images, the next
+    choice will differ from the one currently displayed. This
+    also makes the two-placeholder test easy to see.
+  */
+  function prepareCard(card, catalog) {
+    const category = card.dataset.category;
+    const preview = card.querySelector(".category-card__preview");
+
+    if (!preview) {
+      return null;
+    }
+
+    const urls = [
+      ...new Set(
+        catalog
+          .filter((work) => work && work.category === category)
+          .map((work) => imageUrl(work.thumbnail) || imageUrl(work.image))
+          .filter(Boolean)
+      )
+    ];
+
+    if (!urls.length) {
+      return null;
+    }
+
+    const image = document.createElement("img");
+
+    /*
+      The category name already labels the link. The thumbnail
+      is decorative, so it does not need separate alt text.
+    */
+    image.alt = "";
+    image.decoding = "async";
+
+    /* Keep the dark preview background if an image fails. */
+    image.addEventListener("error", () => {
+      image.style.visibility = "hidden";
+    });
+
+    image.addEventListener("load", () => {
+      image.style.visibility = "visible";
+    });
+
+    preview.replaceChildren(image);
+
+    return {
+      image,
+      urls,
+      currentUrl: null
+    };
+  }
+
+  function changePreview(state) {
+    /*
+      Prefer a URL different from the current one. If there is
+      only one distinct image, leave that image in place.
+    */
+    const alternatives = state.urls.filter(
+      (url) => url !== state.currentUrl
+    );
+
+    if (!alternatives.length) {
+      return;
+    }
+
+    const nextUrl = randomItem(alternatives);
+    state.currentUrl = nextUrl;
+    state.image.src = nextUrl;
+  }
+
+  async function startPreviews() {
+    try {
+      const response = await fetch(CATALOG_PATH);
+
+      if (!response.ok) {
+        throw new Error(`Catalog request failed: ${response.status}`);
+      }
+
+      const catalog = await response.json();
+
+      if (!Array.isArray(catalog)) {
+        throw new Error("The artwork catalog must contain an array.");
+      }
+
+      const states = cards
+        .map((card) => prepareCard(card, catalog))
+        .filter(Boolean);
+
+      /* Display an initial image even when motion is reduced. */
+      states.forEach(changePreview);
+
+      if (!states.length) {
+        return;
+      }
+
+      window.setInterval(() => {
+        if (
+          reducedMotion.matches ||
+          document.hidden ||
+          !document.body.classList.contains("open")
+        ) {
+          return;
+        }
+
+        states.forEach(changePreview);
+      }, PREVIEW_INTERVAL);
+    } catch (error) {
+      /*
+        If the catalog cannot load, the cards remain usable and
+        retain their dark placeholder backgrounds.
+      */
+      console.error("Unable to load category previews:", error);
+    }
+  }
+
+  startPreviews();
+})();
