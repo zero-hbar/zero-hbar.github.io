@@ -902,3 +902,58 @@
   }
 
 })();
+/* ============================================================
+   RETURN TO THE ARCHIVE
+
+   WHAT THIS DOES:
+   When a visitor returns from a gallery, the address ends in
+   either #photographs or #printmaking.
+
+   This code opens the Archive using the existing menu button,
+   then scrolls the Archive to the matching section.
+
+   The Archive still starts closed on a normal homepage visit
+   without one of these address fragments.
+
+   TO ADD ANOTHER RETURN SECTION:
+   Add its HTML id to the list below. The section must also
+   exist inside #panel in index.html.
+   ============================================================ */
+
+(() => {
+  "use strict";
+
+  const returnSections = ["photographs", "printmaking"];
+  const sectionId = window.location.hash.slice(1);
+
+  /* Do nothing on ordinary visits or unrecognized fragments. */
+  if (!returnSections.includes(sectionId)) {
+    return;
+  }
+
+  const menuButton = document.getElementById("menuBtn");
+  const panel = document.getElementById("panel");
+  const section = document.getElementById(sectionId);
+
+  /* Only run on a page containing the expected Archive elements. */
+  if (!menuButton || !panel || !section || !panel.contains(section)) {
+    return;
+  }
+
+  /*
+    Use the existing button behavior rather than setting the
+    Archive's classes ourselves. This keeps its accessibility
+    state and drawer behavior in sync.
+  */
+  if (!document.body.classList.contains("open")) {
+    menuButton.click();
+  }
+
+  /*
+    Scroll the Archive itself, not the full page. offsetTop is
+    measured before the opening animation's visual scaling.
+  */
+  requestAnimationFrame(() => {
+    panel.scrollTop = Math.max(0, section.offsetTop - 24);
+  });
+})();
