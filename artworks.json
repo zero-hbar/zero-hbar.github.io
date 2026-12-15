@@ -1,0 +1,358 @@
+[
+  {
+    "id": "street-01",
+    "category": "street",
+    "title": "Street Study 01",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Street Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "street-02",
+    "category": "street",
+    "title": "Street Study 02",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Street Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "street-03",
+    "category": "street",
+    "title": "Street Study 03",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Street Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "street-04",
+    "category": "street",
+    "title": "Street Study 04",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Street Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "street-05",
+    "category": "street",
+    "title": "Street Study 05",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Street Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "landscape-01",
+    "category": "landscape",
+    "title": "Landscape Study 01",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Landscape Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "landscape-02",
+    "category": "landscape",
+    "title": "Landscape Study 02",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Landscape Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "landscape-03",
+    "category": "landscape",
+    "title": "Landscape Study 03",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Landscape Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "landscape-04",
+    "category": "landscape",
+    "title": "Landscape Study 04",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Landscape Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "landscape-05",
+    "category": "landscape",
+    "title": "Landscape Study 05",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Landscape Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "macro-01",
+    "category": "macro",
+    "title": "Macro Study 01",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Macro Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "macro-02",
+    "category": "macro",
+    "title": "Macro Study 02",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Macro Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "macro-03",
+    "category": "macro",
+    "title": "Macro Study 03",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Macro Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "macro-04",
+    "category": "macro",
+    "title": "Macro Study 04",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Macro Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "macro-05",
+    "category": "macro",
+    "title": "Macro Study 05",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Macro Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "horses-01",
+    "category": "horses",
+    "title": "Horse Study 01",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Horse Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "horses-02",
+    "category": "horses",
+    "title": "Horse Study 02",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Horse Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "horses-03",
+    "category": "horses",
+    "title": "Horse Study 03",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Horse Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "horses-04",
+    "category": "horses",
+    "title": "Horse Study 04",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Horse Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "horses-05",
+    "category": "horses",
+    "title": "Horse Study 05",
+    "description": "Placeholder description for this photograph. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Horse Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "lithography-01",
+    "category": "lithography",
+    "title": "Lithography Study 01",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Lithography Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "lithography-02",
+    "category": "lithography",
+    "title": "Lithography Study 02",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Lithography Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "lithography-03",
+    "category": "lithography",
+    "title": "Lithography Study 03",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Lithography Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "lithography-04",
+    "category": "lithography",
+    "title": "Lithography Study 04",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Lithography Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "lithography-05",
+    "category": "lithography",
+    "title": "Lithography Study 05",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Lithography Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "relief-01",
+    "category": "relief",
+    "title": "Relief Study 01",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Relief Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "relief-02",
+    "category": "relief",
+    "title": "Relief Study 02",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Relief Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "relief-03",
+    "category": "relief",
+    "title": "Relief Study 03",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Relief Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "relief-04",
+    "category": "relief",
+    "title": "Relief Study 04",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Relief Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "relief-05",
+    "category": "relief",
+    "title": "Relief Study 05",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Relief Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "etching-drypoint-01",
+    "category": "etching-drypoint",
+    "title": "Etching / Drypoint Study 01",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Etching / Drypoint Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "etching-drypoint-02",
+    "category": "etching-drypoint",
+    "title": "Etching / Drypoint Study 02",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Etching / Drypoint Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "etching-drypoint-03",
+    "category": "etching-drypoint",
+    "title": "Etching / Drypoint Study 03",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Etching / Drypoint Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "etching-drypoint-04",
+    "category": "etching-drypoint",
+    "title": "Etching / Drypoint Study 04",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Etching / Drypoint Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "etching-drypoint-05",
+    "category": "etching-drypoint",
+    "title": "Etching / Drypoint Study 05",
+    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Etching / Drypoint Study 05",
+    "purchaseUrl": null
+  }
+]

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="gallery-document">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!--
+    The gallery script will update this title to include the
+    selected category.
+  -->
+  <title>Gallery — A WORTHLESS ENDEAVOR</title>
+
+  <link rel="icon" type="image/png" href="image/favicon.png">
+
+  <!-- Uses the existing stylesheet and the gallery styles appended to it. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="gallery-page">
+
+  <!-- ============================================================
+       GALLERY HEADER
+
+       The same page serves every category. gallery.js reads the
+       category from the address and fills in the correct heading.
+
+       Examples:
+         gallery.html?category=street
+         gallery.html?category=lithography
+
+       Artwork titles and descriptions are edited in artworks.json,
+       not in this file.
+       ============================================================ -->
+  <header class="gallery-header">
+
+    <!--
+      Without JavaScript, this still returns to the homepage.
+      The gallery script will add the appropriate return details
+      so the visitor can return to the relevant Archive section.
+    -->
+    <a
+      id="galleryBack"
+      class="gallery-back"
+      href="index.html">
+      &larr; Back to the Archive
+    </a>
+
+    <!-- The script replaces "Gallery" with the category name. -->
+    <h1 id="galleryTitle" class="gallery-title">Gallery</h1>
+
+    <!--
+      The script may fill this with a short category introduction.
+      Leave it empty if no introduction is needed.
+    -->
+    <p id="galleryIntro" class="gallery-intro"></p>
+
+  </header>
+
+  <!-- ============================================================
+       GALLERY CONTENT
+
+       The script reads artworks.json and creates one card for
+       each work in the selected category.
+
+       Each card will contain:
+       - A clickable image.
+       - The work's title.
+       - Its description directly below the image.
+       - An order link only when a purchase URL is supplied.
+
+       To add or remove work, edit artworks.json rather than
+       adding cards directly to this HTML.
+       ============================================================ -->
+  <main class="gallery-main">
+
+    <!-- Loading, empty-gallery, and error messages appear here. -->
+    <p
+      id="galleryStatus"
+      class="gallery-status"
+      role="status"
+      aria-live="polite">
+      Loading gallery…
+    </p>
+
+    <!-- The script inserts the artwork cards into this container. -->
+    <div
+      id="galleryGrid"
+      class="gallery-grid"
+      aria-labelledby="galleryTitle">
+    </div>
+
+    <!-- Displayed if the visitor has JavaScript disabled. -->
+    <noscript>
+      <p class="gallery-status">
+        JavaScript is required to load this gallery.
+        Please return to the homepage using the link above.
+      </p>
+    </noscript>
+
+  </main>
+
+  <!-- ============================================================
+       LIGHTBOX
+
+       This dialog starts closed. The gallery script will open it
+       when a visitor selects an artwork.
+
+       The script will:
+       - Load the selected larger image and its alt text.
+       - Show the work's title in the caption.
+       - Make the previous and next buttons work.
+       - Close the dialog and return focus to the selected work.
+
+       The browser's native dialog also supports closing with
+       the Escape key.
+       ============================================================ -->
+  <dialog
+    id="galleryLightbox"
+    class="gallery-lightbox"
+    aria-label="Artwork preview">
+
+    <div class="gallery-lightbox__top">
+
+      <button
+        id="lightboxClose"
+        class="gallery-lightbox__button"
+        type="button"
+        aria-label="Close artwork preview">
+        Close
+      </button>
+
+    </div>
+
+    <div class="gallery-lightbox__image-wrap">
+
+      <!--
+        The script supplies src and alt when a work is opened.
+        No image is requested until then.
+      -->
+      <img
+        id="lightboxImage"
+        class="gallery-lightbox__image"
+        alt="">
+
+    </div>
+
+    <div class="gallery-lightbox__bottom">
+
+      <button
+        id="lightboxPrevious"
+        class="gallery-lightbox__button"
+        type="button"
+        aria-label="Previous artwork">
+        &larr; Previous
+      </button>
+
+      <button
+        id="lightboxNext"
+        class="gallery-lightbox__button"
+        type="button"
+        aria-label="Next artwork">
+        Next &rarr;
+      </button>
+
+      <p
+        id="lightboxCaption"
+        class="gallery-lightbox__caption"
+        aria-live="polite">
+      </p>
+
+    </div>
+
+  </dialog>
+
+  <!--
+    The next file we create. It will load the catalog and make
+    the gallery and lightbox interactive.
+  -->
+  <script src="gallery.js" defer></script>
+
+</body>
+</html>

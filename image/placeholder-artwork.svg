@@ -1,0 +1,52 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 800 600"
+  width="800"
+  height="600">
+
+  <!--
+    ARTWORK PLACEHOLDER
+
+    This temporary image is used by every example work in
+    artworks.json. Replace those image paths with your real
+    artwork paths when you are ready.
+
+    TO ADJUST THE PLACEHOLDER:
+    - Change the first rectangle's fill to change the background.
+    - Change the text below to change the visible label.
+    - Keep viewBox="0 0 800 600" for a landscape 4:3 shape.
+  -->
+
+  <!-- Dark background. -->
+  <rect width="800" height="600" fill="#202028" />
+
+  <!-- Subtle frame. -->
+  <rect
+    x="30"
+    y="30"
+    width="740"
+    height="540"
+    fill="none"
+    stroke="#666670"
+    stroke-width="2" />
+
+  <!-- Decorative diamond. -->
+  <path
+    d="M400 145 L505 250 L400 355 L295 250 Z"
+    fill="none"
+    stroke="#a3a3ad"
+    stroke-width="3" />
+
+  <!-- Visible placeholder label. -->
+  <text
+    x="400"
+    y="430"
+    fill="#e8e8ec"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="24"
+    letter-spacing="4"
+    text-anchor="middle">
+    ARTWORK PLACEHOLDER
+  </text>
+
+</svg>

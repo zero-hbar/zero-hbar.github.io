@@ -563,3 +563,533 @@ body.prose-page {
   }
   #hint { display: none; }
 }
+/* ============================================================
+   GALLERY ADDITIONS
+   ------------------------------------------------------------
+
+   WHAT THIS SECTION DOES
+
+   1. Styles the Photography and Printmaking category cards
+      inside the Archive.
+
+   2. Styles the mobile-first gallery page that will be added
+      in a later step.
+
+   3. Styles the gallery lightbox that will be added later.
+
+   These styles are appended to the existing stylesheet so the
+   field, Archive, wordmark, and Written Words remain intact.
+   ============================================================ */
+
+
+/* ============================================================
+   GALLERY TUNING DIALS
+
+   Change these values to adjust the gallery's appearance.
+
+   --category-card-width:
+     Width of each Archive category card on smaller screens.
+     The percentage leaves part of the next card visible.
+
+   --category-card-gap:
+     Space between the category cards.
+
+   --gallery-max-width:
+     Maximum width of the gallery's content area.
+
+   --gallery-gap:
+     Space between works in the gallery grid.
+
+   --gallery-background:
+     Background color of the gallery page.
+
+   --gallery-text:
+     Main text color on the gallery page.
+
+   --gallery-muted:
+     Color for descriptions and supporting text.
+   ============================================================ */
+
+:root {
+  --category-card-width: 76%;
+  --category-card-gap: 14px;
+
+  --gallery-max-width: 1200px;
+  --gallery-gap: 28px;
+
+  --gallery-background: #0b0b12;
+  --gallery-text: #fdfdfb;
+  --gallery-muted: #d2d2d8;
+}
+
+
+/* ============================================================
+   ARCHIVE CATEGORY CAROUSELS
+
+   On mobile, visitors can swipe or scroll horizontally.
+   Cards snap into place as the row is scrolled.
+
+   The scrollbar is intentionally retained so that the row's
+   overflow is not communicated through animation alone.
+   ============================================================ */
+
+.category-carousel {
+  display: flex;
+  gap: var(--category-card-gap);
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+
+  /* Room for focus outlines and a little breathing space. */
+  padding: 4px 4px 14px;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+   Each card is a link to a gallery.
+
+   To change the mobile card width, adjust
+   --category-card-width in the tuning dials above.
+*/
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  flex: 0 0 var(--category-card-width);
+  min-width: 0;
+
+  scroll-snap-align: start;
+
+  color: #16161d;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+/*
+   The preview is an empty dark placeholder until the carousel
+   script adds an image from the artwork catalog.
+
+   To change the preview shape:
+   - 1 / 1 is square.
+   - 4 / 3 is wider.
+   - 3 / 4 is taller.
+*/
+.category-card__preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  overflow: hidden;
+  background: #202028;
+  border-radius: 4px;
+}
+
+/*
+   Carousel images are decorative: the visible category label
+   names the link. The future script will insert the image.
+*/
+.category-card__preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  /* Cropping is limited to these small category previews. */
+  object-fit: cover;
+}
+
+.category-card__label {
+  display: block;
+  padding-top: 10px;
+
+  font-size: 0.8rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Keyboard users need to see which card is selected. */
+.category-card:focus-visible {
+  outline: 2px solid #16161d;
+  outline-offset: 3px;
+}
+
+/*
+   On wider screens, show more cards at once.
+
+   Adjust 220px to change the approximate desktop card width.
+*/
+@media (min-width: 768px) {
+  .category-card {
+    flex-basis: 220px;
+  }
+}
+
+
+/* ============================================================
+   GALLERY PAGE FOUNDATION
+
+   The future gallery.html will use:
+     <html class="gallery-document">
+     <body class="gallery-page">
+
+   The existing site stylesheet hides page overflow for the
+   full-screen landing artwork. These rules restore normal page
+   scrolling for the gallery without changing the landing page.
+   ============================================================ */
+
+html.gallery-document {
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
+}
+
+body.gallery-page {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+
+  background: var(--gallery-background);
+  color: var(--gallery-text);
+}
+
+
+/* ============================================================
+   GALLERY HEADER
+
+   The future gallery page will include a back link, gallery
+   title, and optional introductory text.
+   ============================================================ */
+
+.gallery-header {
+  width: min(100%, var(--gallery-max-width));
+  margin: 0 auto;
+
+  /* Mobile-first spacing. */
+  padding: 28px 20px 20px;
+}
+
+.gallery-back {
+  display: inline-block;
+  margin-bottom: 28px;
+  padding-bottom: 3px;
+
+  color: var(--gallery-text);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  border-bottom: 1px solid rgba(253, 253, 251, 0.5);
+}
+
+.gallery-back:hover {
+  border-color: var(--gallery-text);
+}
+
+.gallery-back:focus-visible {
+  outline: 2px solid var(--gallery-text);
+  outline-offset: 4px;
+}
+
+.gallery-title {
+  margin-bottom: 0.4em;
+
+  color: var(--gallery-text);
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.gallery-intro {
+  max-width: 60ch;
+
+  color: var(--gallery-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   GALLERY GRID
+
+   Mobile starts with one column so images and descriptions
+   remain generous and easy to read.
+
+   Wider screens gain columns at the breakpoints below.
+
+   To change the spacing between works, adjust --gallery-gap
+   in the tuning dials near the top of this section.
+   ============================================================ */
+
+.gallery-main {
+  width: min(100%, var(--gallery-max-width));
+  margin: 0 auto;
+  padding: 8px 20px 80px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gallery-gap);
+}
+
+/* Two columns on medium screens. */
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Three columns on larger screens. */
+@media (min-width: 1024px) {
+  .gallery-header {
+    padding: 42px 32px 28px;
+  }
+
+  .gallery-main {
+    padding: 8px 32px 96px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* ============================================================
+   INDIVIDUAL WORKS
+
+   Each work will have:
+   - An image that opens the lightbox.
+   - A title.
+   - A description directly beneath the image.
+   - An optional purchase link, only when one has been supplied.
+   ============================================================ */
+
+.artwork-card {
+  min-width: 0;
+}
+
+.artwork-card__image-button {
+  display: block;
+  width: 100%;
+
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  cursor: zoom-in;
+  text-align: left;
+}
+
+/*
+   Images keep their natural proportions in the gallery grid.
+   They are not cropped to fit a fixed rectangle.
+*/
+.artwork-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  background: #202028;
+}
+
+.artwork-card__image-button:focus-visible {
+  outline: 2px solid var(--gallery-text);
+  outline-offset: 4px;
+}
+
+.artwork-card__title {
+  margin: 14px 0 6px;
+
+  color: var(--gallery-text);
+  font-size: 1.1rem;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+.artwork-card__description {
+  color: var(--gallery-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/*
+   The purchase link will only be created for a work when its
+   catalog entry has a usable purchase URL.
+
+   No checkout or Lumaprints connection is created by this CSS.
+*/
+.artwork-card__purchase {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 0 3px;
+
+  color: var(--gallery-text);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  border-bottom: 1px solid rgba(253, 253, 251, 0.5);
+}
+
+.artwork-card__purchase:hover {
+  border-color: var(--gallery-text);
+}
+
+.artwork-card__purchase:focus-visible {
+  outline: 2px solid var(--gallery-text);
+  outline-offset: 4px;
+}
+
+
+/* ============================================================
+   GALLERY STATUS MESSAGES
+
+   Used by the future gallery script for loading, empty-gallery,
+   and error messages.
+   ============================================================ */
+
+.gallery-status {
+  max-width: 60ch;
+  color: var(--gallery-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+
+/* ============================================================
+   LIGHTBOX
+
+   The future gallery page will use a native <dialog> element
+   with the class "gallery-lightbox".
+
+   JavaScript added later will open and close it, switch between
+   works, and manage keyboard focus.
+
+   These rules only define its appearance.
+   ============================================================ */
+
+.gallery-lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+
+  margin: auto;
+  padding: 16px;
+  border: 0;
+
+  background: rgba(11, 11, 18, 0.97);
+  color: var(--gallery-text);
+}
+
+.gallery-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+/*
+   Only apply the grid layout while the dialog is open.
+   A closed dialog remains hidden by the browser.
+*/
+.gallery-lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.gallery-lightbox__top,
+.gallery-lightbox__bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-lightbox__top {
+  justify-content: flex-end;
+}
+
+.gallery-lightbox__bottom {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.gallery-lightbox__image-wrap {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.gallery-lightbox__image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+}
+
+.gallery-lightbox__caption {
+  flex: 1 1 100%;
+
+  color: var(--gallery-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.gallery-lightbox__button {
+  min-width: 44px;
+  min-height: 44px;
+
+  padding: 8px 12px;
+
+  border: 1px solid rgba(253, 253, 251, 0.55);
+  border-radius: 4px;
+
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--gallery-text);
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.gallery-lightbox__button:hover {
+  border-color: var(--gallery-text);
+}
+
+.gallery-lightbox__button:focus-visible {
+  outline: 2px solid var(--gallery-text);
+  outline-offset: 3px;
+}
+
+.gallery-lightbox__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+
+   Keep category scrolling immediate for visitors who request
+   reduced motion. The future carousel script will also avoid
+   automatically changing previews for those visitors.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel {
+    scroll-behavior: auto;
+  }
+}

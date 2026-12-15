@@ -1,153 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>A WORTHLESS ENDEAVOR</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<!-- ============================================================
-     THE FAVICON —
-     File lives at: image/favicon.png
-     ============================================================ -->
-<link rel="icon" type="image/png" href="image/favicon.png">
+  <title>A WORTHLESS ENDEAVOR</title>
 
-<!-- THE SHARED STYLESHEET — every page of the site loads this. -->
-<link rel="stylesheet" href="style.css">
+  <!-- Site icon. Change this path if the favicon file moves. -->
+  <link rel="icon" type="image/png" href="image/favicon.png">
+
+  <!-- Shared styles for the landing page and other site pages. -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- CANVAS Declaration. -->
-  <canvas id="field" role="img"
-    aria-label="Art is a celestial treasure. A precious manifestation of the internal into the external. My art is not precious, not to me, and is ultimately worthless, especially to me. Here diamonds convey the millions of colors available as they travel the stars. The field response and can be dragged in any direction. As with life, the field continues to march forward."></canvas>
+  <!-- ============================================================
+       THE FIELD
 
-  <!-- one-time gesture hint + the wordmark -->
+       The canvas contains the moving artwork. The description is
+       read by assistive technologies instead of displaying on screen.
+
+       To change that description, edit the aria-label text below.
+       ============================================================ -->
+  <canvas
+    id="field"
+    role="img"
+    aria-label="Art is a celestial treasure. A precious manifestation of the internal into the external. My art is not precious, not to me, and is ultimately worthless, especially to me. Here diamonds convey the millions of colors available as they travel the stars. The field response and can be dragged in any direction. As with life, the field continues to march forward.">
+  </canvas>
+
+  <!-- Short-lived gesture hint. -->
   <div id="hint">drag · flick · drift</div>
-  <button id="mark" aria-label="A WORTHLESS ENDEAVOR — Site Map"
-          title="Open Site Map"
-          aria-expanded="false"><img src="image/ZERO-ICON-z_clear.png"
-          alt="" class="wordmark-icon">A Worthless Endeavor</button>
+
+  <!--
+    WORDMARK
+
+    Opens the bottom drawer containing the legal links.
+
+    To change the icon, replace the image path in src.
+    The empty alt keeps the icon decorative for screen readers.
+  -->
+  <button
+    id="mark"
+    aria-label="A WORTHLESS ENDEAVOR — Site Map"
+    title="Open Site Map"
+    aria-expanded="false">
+
+    <img
+      src="image/ZERO-ICON-z_clear.png"
+      alt=""
+      class="wordmark-icon">
+
+    A Worthless Endeavor
+  </button>
 
   <!-- ============================================================
-       THE THREE-BUTTON HELM — each button carries both an
-       aria-label (for screen readers) and a title (hover label).
+       THE THREE-BUTTON HELM
 
-       MENU (top): a DRAWN button — two bars of ink that become an
-         X when the Archive is open (pure CSS, driven by the
-         body.open class; see .glyph-bars in style.css). No image
-         files involved.
-       SOUND (middle): solid glass button, fill locked at 60%.
-       MOTION (bottom): solid glass button, fill locked at 60%.
-         The isometric diamond, drawn at the field's own angle.
+       Menu: opens the Archive.
+       Sound: plays or silences the ambience.
+       Motion: pauses or resumes automatic field travel.
+
+       The appearance and behavior of these controls are managed
+       by style.css and script.js.
        ============================================================ -->
   <div id="hud">
-    <button id="menuBtn" class="hud-btn" aria-expanded="false"
-            aria-label="Menu" title="A Worthless Menu">
-      <span class="glyph-bars"><span></span><span></span></span>
+
+    <button
+      id="menuBtn"
+      class="hud-btn"
+      aria-expanded="false"
+      aria-label="Menu"
+      title="A Worthless Menu">
+
+      <span class="glyph-bars">
+        <span></span>
+        <span></span>
+      </span>
     </button>
 
-    <button id="soundBtn" class="hud-btn" aria-label="Play or Silence Deep Field Ambience"
-            title="Play / Silence Audio"
-            aria-pressed="false">
-      <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <!-- speaker body -->
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
-                 fill="currentColor" stroke="none"></polygon>
-        <!-- sound waves: shown while listening (CSS-driven) -->
+    <button
+      id="soundBtn"
+      class="hud-btn"
+      aria-label="Play or Silence Deep Field Ambience"
+      title="Play / Silence Audio"
+      aria-pressed="false">
+
+      <svg
+        id="soundIcon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <!-- Speaker body. -->
+        <polygon
+          points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"
+          fill="currentColor"
+          stroke="none">
+        </polygon>
+
+        <!-- Waves appear while listening. -->
         <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
         <path class="waves" d="M18.5 5.5a9.5 9.5 0 0 1 0 13"></path>
-        <!-- mute slash: shown while muted (CSS-driven) -->
+
+        <!-- Cross appears while muted. -->
         <line class="slash" x1="15" y1="9" x2="21" y2="15"></line>
         <line class="slash" x1="21" y1="9" x2="15" y2="15"></line>
       </svg>
     </button>
 
-    <button id="motionBtn" class="hud-btn" aria-label="Pause or Resume Field Motion"
-            title="Pause / Resume Drifting Motion"
-            aria-pressed="false">
-      <svg id="motionIcon" width="20" height="20" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round"
-           aria-hidden="true">
-        <!-- the isometric diamond, tilted to the field's own
-             weave angle (26.565°) so it matches the squares -->
-        <polygon points="12 7.5  21 12  12 16.5  3 12"
-                 transform="rotate(-26.565 12 12)"></polygon>
-        <!-- the X struck through it: shown while travel is paused -->
+    <button
+      id="motionBtn"
+      class="hud-btn"
+      aria-label="Pause or Resume Field Motion"
+      title="Pause / Resume Drifting Motion"
+      aria-pressed="false">
+
+      <svg
+        id="motionIcon"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+
+        <!-- Diamond follows the field's weave angle. -->
+        <polygon
+          points="12 7.5 21 12 12 16.5 3 12"
+          transform="rotate(-26.565 12 12)">
+        </polygon>
+
+        <!-- X appears when automatic travel is paused. -->
         <g class="xmark">
-          <line x1="9"    y1="9"    x2="15"  y2="15"></line>
-          <line x1="15"   y1="9"    x2="9"   y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
         </g>
       </svg>
     </button>
+
   </div>
 
-  <!-- Full-page smoked-glass pane, shown while the Archive is open. -->
+  <!-- Smoked-glass layer behind the Archive. -->
   <div id="glass" aria-hidden="true"></div>
 
-  <!-- The white Archive: statement, then three equal sections. -->
+  <!-- ============================================================
+       THE ARCHIVE
+
+       This panel contains the artist statement and the three
+       creative sections.
+
+       The Photography and Printmaking sections now contain
+       category cards. Written Words remains unchanged.
+       ============================================================ -->
   <section id="panel" role="dialog" aria-label="The Archive">
     <div class="inner">
 
+      <!-- ARTIST STATEMENT -->
       <header class="statement">
         <h1>A WORTHLESS ENDEAVOR</h1>
-        <p>Art is a celestial treasure. A precious manifestation of the internal into the external. My art is not precious, not to me, and is ultimately worthless, especially to me. A majority of art is an expression of thoughts, memories, ideas. My art is explorations into my thoughts, my memories, my ideas. How I choose to express those explorations is nothing precious. They are my internal made external.<p>
-        <p>The only value I assign to them is the outcome of the original exploratory task; did I achieve the assigned objective I set out to accomplish, and, if not, why not? Was the experience worthy of future worthless endeavors?</p>
-        <p>It is up to others to find any other value from my explorations. In the same way I find value in the explorations of others.</p>
+
+        <p>
+          Art is a celestial treasure. A precious manifestation of
+          the internal into the external. My art is not precious,
+          not to me, and is ultimately worthless, especially to me.
+          A majority of art is an expression of thoughts, memories,
+          ideas. My art is explorations into my thoughts, my memories,
+          my ideas. How I choose to express those explorations is
+          nothing precious. They are my internal made external.
+        </p>
+
+        <p>
+          The only value I assign to them is the outcome of the
+          original exploratory task; did I achieve the assigned
+          objective I set out to accomplish, and, if not, why not?
+          Was the experience worthy of future worthless endeavors?
+        </p>
+
+        <p>
+          It is up to others to find any other value from my
+          explorations. In the same way I find value in the
+          explorations of others.
+        </p>
       </header>
 
       <hr class="break">
 
-      <section aria-label="Photographs">
+      <!-- ========================================================
+           PHOTOGRAPHS
+
+           HOW THE CATEGORY CARDS WORK
+
+           Each card links to the reusable gallery page. The value
+           after "category=" tells that page which gallery to show.
+
+           data-category connects the card to the matching works in
+           the artwork catalog that will be added in a later file.
+
+           The preview area is intentionally empty for now.
+           JavaScript added later will place rotating thumbnails
+           inside it. Until then, the category name remains visible.
+
+           TO CHANGE A CATEGORY NAME:
+           Edit the text inside its category-card__label span.
+
+           TO ADD A CATEGORY:
+           Copy an entire category-card link, change its visible
+           name, href category value, and data-category value.
+           Then add matching category information and works to the
+           artwork catalog. Use the same category value in all
+           three places.
+           ======================================================== -->
+      <section aria-label="Photographs" id="photographs">
         <h2>Photographs</h2>
-        <p>Explorations of the world around. Horses, Shapes, Textures, Shadows, and Macro-Worlds. Landscapes, Cityscapes, Astro-photography. Essentially anything and everything that may be viewed through a lens.</p>
-        <p><em>Gallery contents to come.</em></p>
+
+        <p>
+          Explorations of the world around. Horses, Shapes, Textures,
+          Shadows, and Macro-Worlds. Landscapes, Cityscapes,
+          Astro-photography. Essentially anything and everything
+          that may be viewed through a lens.
+        </p>
+
+        <nav
+          class="category-carousel"
+          aria-label="Photography galleries">
+
+          <a
+            class="category-card"
+            href="gallery.html?category=street"
+            data-category="street">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Street</span>
+          </a>
+
+          <a
+            class="category-card"
+            href="gallery.html?category=landscape"
+            data-category="landscape">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Landscape</span>
+          </a>
+
+          <a
+            class="category-card"
+            href="gallery.html?category=macro"
+            data-category="macro">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Macro</span>
+          </a>
+
+          <a
+            class="category-card"
+            href="gallery.html?category=horses"
+            data-category="horses">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Horses</span>
+          </a>
+
+        </nav>
       </section>
 
       <hr class="break">
 
-      <section aria-label="Printmaking">
+      <!-- ========================================================
+           PRINTMAKING
+
+           These cards work the same way as the Photography cards.
+
+           IMPORTANT:
+           Keep each href category value and data-category value
+           identical to the corresponding category in the artwork
+           catalog. "etching-drypoint" is the internal identifier;
+           the visible name can be written differently.
+           ======================================================== -->
+      <section aria-label="Printmaking" id="printmaking">
         <h2>Printmaking</h2>
-        <p>Friction between our human intent and life's resistance. If you find beauty here, it is because you recognize the universal truth: that to create is to fail repeatedly until something, however imperfect, emerges.</p>
-        <p><em>Editions and purchase links to come.</em></p>
+
+        <p>
+          Friction between our human intent and life's resistance.
+          If you find beauty here, it is because you recognize the
+          universal truth: that to create is to fail repeatedly
+          until something, however imperfect, emerges.
+        </p>
+
+        <nav
+          class="category-carousel"
+          aria-label="Printmaking galleries">
+
+          <a
+            class="category-card"
+            href="gallery.html?category=lithography"
+            data-category="lithography">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Lithography</span>
+          </a>
+
+          <a
+            class="category-card"
+            href="gallery.html?category=relief"
+            data-category="relief">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Relief</span>
+          </a>
+
+          <a
+            class="category-card"
+            href="gallery.html?category=etching-drypoint"
+            data-category="etching-drypoint">
+
+            <span class="category-card__preview" aria-hidden="true"></span>
+            <span class="category-card__label">Etching / Drypoint</span>
+          </a>
+
+        </nav>
       </section>
 
       <hr class="break">
 
+      <!-- WRITTEN WORDS — unchanged for now. -->
       <section aria-label="Written Words">
         <h2>Written Words</h2>
         <p>Logs, scrolls, entries and rants. Subjective and objective opinions and thoughts from our worthless endeavors. Stories from long ago and tails yet to be told.</p>
         <p><em>Entries to come.</em></p>
       </section>
 
-      <div class="placeholder-note">A WORTHLESS ENDEAVOR · CONTENT TO COME</div>
+      <div class="placeholder-note">
+        A WORTHLESS ENDEAVOR · CONTENT TO COME
+      </div>
+
     </div>
   </section>
 
   <!-- ============================================================
-       THE KEEL DRAWER — legal links + copyright, in smoked glass.
-       The links lead to the markdown reader (post.html), which
-       renders .md files from the posts/ folder:
-         posts/privacy.md  →  post.html?page=privacy
-         posts/legal.md    →  post.html?page=legal
-       Drop your two legal notices (and any creative writing) into
-       posts/ as plain .md files — no code changes needed.
+       THE KEEL DRAWER
+
+       The wordmark opens this bottom drawer.
+
+       The legal links point to the existing Markdown reader.
+       Their corresponding files are expected in the posts folder.
        ============================================================ -->
   <aside id="drawer" aria-label="Site menu">
     <div class="inner-drawer">
+
       <div class="links">
         <a href="post.html?page=privacy">Privacy Notice</a>
         <a href="post.html?page=legal">Legal Notice</a>
       </div>
-      <div class="copyright">&copy; 2026 A Worthless Endeavor &middot; All Rights Reserved</div>
+
+      <div class="copyright">
+        &copy; 2026 A Worthless Endeavor &middot; All Rights Reserved
+      </div>
+
     </div>
   </aside>
 
-<!-- THE SHARED SCRIPT — field engine + markdown reader.
-     Every page of the site loads this; each feature wakes only
-     when it finds its own elements (see SECTION 8 inside). -->
-<script src="script.js"></script>
+  <!--
+    Shared script for the field, controls, and existing post reader.
+    Carousel behavior will be added in a later step.
+  -->
+  <script src="script.js"></script>
+
 </body>
 </html>
