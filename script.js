@@ -155,11 +155,7 @@
      alone.
 
      FILES EXPECTED (in a "sounds" subfolder):
-       sounds/space-ambience-1.mp3  … up to -4.mp3
-     NASA sounds are public domain; if shipped publicly, credit
-     "Sounds courtesy of NASA" somewhere away from commerce
-     (NASA requires no-endorsement wording).
-
+       sounds/space-ambience-1.mp3...number of files changed below
      CRITICAL DIALS:
        AMBIENCE_VOLUME (0.55) . overall loudness, 0–1.
        FADE_TIME (3.0) ........ crossfade length, seconds.
@@ -180,7 +176,7 @@
   };
 
   if (soundBtn) {
-    /* Probe each expected file quietly; failures are ignored. */
+    /* Probe each expected file quietly; failures are ignored. Adjust number of files below */
     for (let i = 1; i <= 6; i++) {
       const a = new Audio(`sounds/space-ambience-${i}.mp3`);
       a.loop = true;
@@ -407,15 +403,14 @@
                            change it there to match.
        The rotation constants carve the lattice at atan(0.5) so
        the weave grain runs parallel to the diamonds' slanted
-       sides — leave ROT alone unless you also change the 0.5
-       ratio.
+       sides — leave ROT alone unless you also change ratio.
        ======================================================== */
     let vw = 0, vh = 0, dpr = 1;
     let TILE_W = 90, TILE_H = 45;
 
     const GAP = 13;
 
-    const ROT  = Math.atan(0.5);
+    const ROT  = Math.atan(0.4);
     const cosR = Math.cos(ROT), sinR = Math.sin(ROT);
 
     function resize() {
@@ -428,7 +423,7 @@
       canvas.style.height = vh + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       TILE_W = Math.max(75, Math.min(vw, vh) * 0.25);
-      TILE_H = TILE_W * 0.5;
+      TILE_H = TILE_W * 0.4;
     }
     window.addEventListener('resize', resize);
     resize();
