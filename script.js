@@ -410,7 +410,7 @@
 
     const GAP = 13;
 
-    const ROT  = Math.atan(0.4);
+    const ROT  = Math.atan(0.35);
     const cosR = Math.cos(ROT), sinR = Math.sin(ROT);
 
     function resize() {
@@ -423,7 +423,7 @@
       canvas.style.height = vh + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       TILE_W = Math.max(75, Math.min(vw, vh) * 0.25);
-      TILE_H = TILE_W * 0.4;
+      TILE_H = TILE_W * 0.35;
     }
     window.addEventListener('resize', resize);
     resize();
