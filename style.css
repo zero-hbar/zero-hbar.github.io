@@ -7,7 +7,7 @@
      PAGE TYPES ....... which elements appear on which page
      TUNING DIALS .... root variables a non-coder can adjust
      FIELD & SKY ...... the canvas artwork
-     OVERLAYS ......... glass pane, Archive, drawer
+     OVERLAYS ......... glass pane, Observatory, drawer
      HUD BUTTONS ...... the three helm buttons
      WORDMARK ......... the legal signature, bottom-left
      PROSE PAGE ....... shared styling for future content pages
@@ -22,8 +22,8 @@
                                  bands of parallax stars, the
                                  drifting colored diamonds.
      #glass ................... full-page smoked-glass pane
-                                 shown while the Archive is open.
-     #panel ................... the white Archive interior.
+                                 shown while the Observatory is open.
+     #panel ................... the white Observatory interior.
                                  It stops ABOVE the wordmark so
                                  the two never overlap; the glass
                                  pane still covers everything.
@@ -42,8 +42,8 @@
    TUNING DIALS — the handful of numbers a non-coder might
    reasonably want to touch. Names are plain on purpose.
 
-     --halo ........ width of the glass frame around the Archive
-     --keel-gap ..... clearance between Archive and wordmark
+     --halo ........ width of the glass frame around the Observatory
+     --keel-gap ..... clearance between Observatory and wordmark
      --hud-fill ..... the background fill of the round glass
                       buttons. LOCKED AT 60% per launch order —
                       all three helm buttons share it.
@@ -80,7 +80,7 @@ body.prose-page { overflow: auto; }
 /* ============================================================
    FIELD & SKY — the canvas artwork
    One canvas holds the void, the star sky and the diamonds.
-   The field behind the Archive glass is NOT dimmed or slowed —
+   The field behind the Observatory glass is NOT dimmed or slowed —
    the glass alone does the veiling.
    ============================================================ */
 #field {
@@ -94,10 +94,10 @@ body.prose-page { overflow: auto; }
 #field:active { cursor: grabbing; }
 
 /* ============================================================
-   OVERLAYS — the glass pane, the white Archive, the drawer
+   OVERLAYS — the glass pane, the white Observatory, the drawer
    ============================================================ */
 
-/* THE FULL-PAGE GLASS PANE — shown while the Archive is open:
+/* THE FULL-PAGE GLASS PANE — shown while the Observatory is open:
    one sheet of smoked glass covering the ENTIRE viewport, the
    same material as the drawer. The wordmark sits ON this glass
    (its ink stays brilliant white against it). It blooms in
@@ -106,7 +106,7 @@ body.prose-page { overflow: auto; }
 #glass {
   position: fixed;
   inset: 0;                        /* full-bleed: covers the whole page */
-  z-index: 4;                      /* beneath the Archive, above the field */
+  z-index: 4;                      /* beneath the Observatory, above the field */
   background: rgba(0, 0, 0, .25);  /* smoked glass: 75% transparent */
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -121,7 +121,7 @@ body.open #glass { transform: scale(1); opacity: 1; }
   #glass { background: rgba(0, 0, 0, .55); }
 }
 
-/* THE WHITE ARCHIVE — opens from the menu button; interior has a
+/* THE WHITE Observatory — opens from the menu button; interior has a
    statement and three equal sections parted by hairline breaks.
 
    LAYOUT GUARD: the bottom edge sits var(--keel-gap) above the
@@ -150,7 +150,7 @@ body.open #glass { transform: scale(1); opacity: 1; }
 @media (min-width: 768px) { #panel { border-radius: 26px; } }
 body.open #panel { transform: scale(1); opacity: 1; }
 
-/* Inside of the Archive: statement, then three EQUAL sections
+/* Inside of the Observatory: statement, then three EQUAL sections
    (Photographs / Printmaking / Written Words), each separated
    by a full-width hairline so no section outranks another. */
 #panel .inner {
@@ -263,7 +263,7 @@ body.drawer-open #drawer { transform: translateY(0); }
    ALL THREE BUTTONS ARE DRAWN (no image files involved):
 
    MENU (top): two bars of ink (.glyph-bars) that rotate into
-     an X when the Archive is open — driven by the body.open
+     an X when the Observatory is open — driven by the body.open
      class, pure CSS.
    SOUND (middle): speaker icon; waves/slash swap driven by the
      .listening class.
@@ -314,7 +314,7 @@ body.drawer-open #drawer { transform: translateY(0); }
 }
 
 /* THE MENU BUTTON'S GLYPH — two bars of ink that become an X
-   while the Archive is open. Geometry only; swap is driven by
+   while the Observatory is open. Geometry only; swap is driven by
    the body.open class set by script.js. */
 .glyph-bars {
   position: relative;
@@ -371,8 +371,8 @@ body.open .glyph-bars span:last-child {
 /* ============================================================
    THE WORDMARK, bottom-left
    Brilliant white with a full-width underline — and it STAYS
-   brilliant white at all times, including while the Archive
-   is open. The white Archive stops above it (LAYOUT GUARD in
+   brilliant white at all times, including while the Observatory
+   is open. The white Observatory stops above it (LAYOUT GUARD in
    #panel above), so it always floats on the void or the
    smoked glass, where white ink reads cleanly.
    Tapping it opens or closes the keel drawer (the site menu).
@@ -570,7 +570,7 @@ body.prose-page {
    WHAT THIS SECTION DOES
 
    1. Styles the Photography and Printmaking category cards
-      inside the Archive.
+      inside the Observatory.
 
    2. Styles the mobile-first gallery page that will be added
       in a later step.
@@ -578,7 +578,7 @@ body.prose-page {
    3. Styles the gallery lightbox that will be added later.
 
    These styles are appended to the existing stylesheet so the
-   field, Archive, wordmark, and Written Words remain intact.
+   field, Observatory, wordmark, and Written Words remain intact.
    ============================================================ */
 
 
@@ -588,7 +588,7 @@ body.prose-page {
    Change these values to adjust the gallery's appearance.
 
    --category-card-width:
-     Width of each Archive category card on smaller screens.
+     Width of each Observatory category card on smaller screens.
      The percentage leaves part of the next card visible.
 
    --category-card-gap:
@@ -624,7 +624,7 @@ body.prose-page {
 
 
 /* ============================================================
-   ARCHIVE CATEGORY CAROUSELS
+   Observatory CATEGORY CAROUSELS
 
    On mobile, visitors can swipe or scroll horizontally.
    Cards snap into place as the row is scrolled.
