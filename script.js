@@ -623,7 +623,7 @@
        pane alone veils the field; the sky never dims or slows.
        ======================================================== */
     const DRIFT_STARS   = 0.070;
-    const DRIFT_DIAMOND = -0.135;
+    const DRIFT_DIAMOND = -0.125;
     const DIAGONAL      = -1.0;
 
     /* The wind odometers — one accumulated distance per band.
@@ -698,7 +698,7 @@
         windAcc.far  += WIND.far  * dtSec;    // each band's own wind,
         windAcc.mid  += WIND.mid  * dtSec;    // ticked as distance
         windAcc.near += WIND.near * dtSec;
-       const mdx = DRIFT_DIAMOND * dtF * (TILE_W / 200) //speed equal from mobile to desktop
+       const mdx = DRIFT_DIAMOND * dtF * (TILE_W / 190) //speed equal from mobile to desktop
         const mdy = mdx * DIAGONAL;
         const [llx, lly] = toLattice(mdx, mdy);
         camL.x += llx; camL.y += lly;
