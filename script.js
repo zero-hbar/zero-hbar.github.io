@@ -654,7 +654,7 @@
       /* Idle choreography — pays no counterweight tax, and runs
          ONLY while the motion damper has travel ON. */
       if (travelOn) {
-        const SCALE = TILE_W / 170;               // one clock for the whole sky
+        const SCALE = Math.max(TILE_W / 190, 0.8);   // small screens never drop below 0.8× 
         camS.x += DRIFT_STARS * dtF * SCALE;      // stars: horizontal tide
         windAcc.far  += WIND.far  * dtSec * SCALE;
         windAcc.mid  += WIND.mid  * dtSec * SCALE;
