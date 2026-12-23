@@ -283,7 +283,7 @@
     const PARALLAX_NEAR = 0.55;
     const PARALLAX_MID  = 0.30;
     const PARALLAX_FAR  = 0.12;
-    const MIN_BRIGHT    = 40;
+    const MIN_BRIGHT    = 20;
     const MAX_PER_LAYER = 408;
     const TWINKLE_CHANCE = 0.60;
 
@@ -619,7 +619,7 @@
        pane alone veils the field; the sky never dims or slows.
        ======================================================== */
     const DRIFT_STARS   = 0.070;
-    const DRIFT_DIAMOND = 0.110;
+    const DRIFT_DIAMOND = -0.110;
     const DIAGONAL      = 1.0;
 
     /* The wind odometers — one accumulated distance per band.
@@ -694,7 +694,7 @@
         windAcc.far  += WIND.far  * dtSec;    // each band's own wind,
         windAcc.mid  += WIND.mid  * dtSec;    // ticked as distance
         windAcc.near += WIND.near * dtSec;
-        const mdx = DRIFT_DIAMOND * dtF;      // diamonds: diagonal
+       const mdx = DRIFT_DIAMOND * dtF * (TILE_W / 200) //speed equal from mobile to desktop
         const mdy = mdx * DIAGONAL;
         const [llx, lly] = toLattice(mdx, mdy);
         camL.x += llx; camL.y += lly;
