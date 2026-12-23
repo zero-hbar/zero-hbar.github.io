@@ -384,27 +384,17 @@
     const WIND_DIR = { x: 1, y: 0 };   // wind blows west to east
 
     /* ========================================================
-       SECTION 1: SCREEN MEASURING
+   SECTION 1: SCREEN MEASURING
 
-       WHAT IT DOES: measures the window and rebuilds tile sizes
-       on resize. "dpr" scales drawing for sharp screens (capped
-       at 2 to protect battery).
+   TILE_W: Adjust the minimum and multiplier in resize()
+           to change diamond size and field density.
+   GAP:    Change the space between diamonds.
+   TILE_H: Change its multiplier to flatten or steepen the plane.
+   ROT:    Keep the value in Math.atan() equal to the TILE_H
+           multiplier so the field geometry stays aligned.
+   DPR:    Controls canvas sharpness on high-density screens.
+   ======================================================== */
 
-       CRITICAL DIALS:
-         GAP (13) ........ space between neighboring diamonds, in
-                           px. The single most visible layout dial.
-         0.25 multiplier . tile size relative to the smaller screen
-                           side (floor 75px). Smaller = denser field.
-         0.5 ratio ....... TILE_H = TILE_W * 0.5 gives the classic
-                           2:1 isometric diamond. Change to reshape.
-                           NOTE: the motion button's diamond glyph
-                           (in index.html) is drawn to this same
-                           ratio AND tilt — if you change it here,
-                           change it there to match.
-       The rotation constants carve the lattice at atan(0.5) so
-       the weave grain runs parallel to the diamonds' slanted
-       sides — leave ROT alone unless you also change ratio.
-       ======================================================== */
     let vw = 0, vh = 0, dpr = 1;
     let TILE_W = 90, TILE_H = 45;
 
