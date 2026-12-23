@@ -619,8 +619,8 @@
        pane alone veils the field; the sky never dims or slows.
        ======================================================== */
     const DRIFT_STARS   = 0.070;
-    const DRIFT_DIAMOND = 0.150;
-    const DIAGONAL      = 0.90;
+    const DRIFT_DIAMOND = 0.110;
+    const DIAGONAL      = 1.0;
 
     /* The wind odometers — one accumulated distance per band.
        (See the "WHY WIND IS ACCUMULATED" note above.) */
