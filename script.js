@@ -408,9 +408,9 @@
     let vw = 0, vh = 0, dpr = 1;
     let TILE_W = 90, TILE_H = 45;
 
-    const GAP = 13;
+    const GAP = 26;
 
-    const ROT  = Math.atan(0.35);
+    const ROT  = Math.atan(0.3);
     const cosR = Math.cos(ROT), sinR = Math.sin(ROT);
 
     function resize() {
@@ -422,8 +422,8 @@
       canvas.style.width  = vw + 'px';
       canvas.style.height = vh + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      TILE_W = Math.max(75, Math.min(vw, vh) * 0.25);
-      TILE_H = TILE_W * 0.35;
+      TILE_W = Math.max(150, Math.min(vw, vh) * 0.5);
+      TILE_H = TILE_W * 0.3;
     }
     window.addEventListener('resize', resize);
     resize();
