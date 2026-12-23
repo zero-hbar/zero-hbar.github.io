@@ -250,46 +250,46 @@
 
     const ctx = canvas.getContext('2d');
 
-    /* ========================================================
+        /* ========================================================
        SECTION 0: THE STAR SKY — harvest a photo, or invent one
 
-       WHAT IT DOES: tries to load image/ZER0_Stars.png (the
-       astrophotography plate). Every pixel bright enough
-       becomes a star, keeping the photo's TRUE color. Stars
-       are ranked by brightness into three bands: brightest
-       35% → near, next 40% → mid, faintest → far. No photo?
-       A stand-in sky of 768 near-white stars is invented so
-       the parallax always works.
+       THE DIALS — what each governs:
 
-       CRITICAL DIALS:
-         PARALLAX_NEAR/MID/FAR .. how strongly each band follows
-                                  your drag (fraction of travel:
-                                  0.55/0.30/0.12). These ARE the
-                                  depth illusion.
-         MIN_BRIGHT (40) ........ harvest threshold, 0–255. Lower
-                                  = more harvested stars (and
-                                  dimmer ones).
-         MAX_PER_LAYER (408) .... star cap per band. Raise for a
+         PARALLAX_NEAR/MID/FAR .. how strongly each star band
+                                  follows your drag, as a fraction
+                                  of travel. These ARE the depth
+                                  illusion.
+         MIN_BRIGHT ............. the harvest threshold. Lower
+                                  admits more stars, and dimmer
+                                  ones.
+         MAX_PER_LAYER .......... star cap per band. Raise for a
                                   denser sky; lower if frame rate
                                   suffers.
-         TWINKLE_CHANCE (0.45) .. share of stars that shimmer.
+         TWINKLE_CHANCE ......... share of stars that shimmer.
                                   The shimmer is LOCAL motion
                                   (brightness), so it continues
                                   even when the motion damper
                                   pauses travel.
-         TWINKLE ranges ......... shimmer depth + tempo, see
-                                  twinkleProps().
+         SAT_BOOST .............. chroma amplification applied at
+                                  harvest. A value above 1 deepens
+                                  each star's color while its
+                                  brightness stays honest; 1 leaves
+                                  the photo's true color; too high
+                                  turns the sky synthetic.
+
+       Twinkle depth and tempo are tuned inside twinkleProps().
        ======================================================== */
     const PARALLAX_NEAR = 0.55;
     const PARALLAX_MID  = 0.30;
     const PARALLAX_FAR  = 0.12;
-    const MIN_BRIGHT    = 20;
+    const MIN_BRIGHT    = 33;
     const MAX_PER_LAYER = 408;
     const TWINKLE_CHANCE = 0.60;
+    const SAT_BOOST     = 1.6;   // 1.0 = true photo color; 2.0 = vivid, risks neon
 
     const layers = { near: [], mid: [], far: [] };
 
-    /* Shimmer properties for one star. About 45% of stars
+    /* Shimmer properties for one star. About 60% of stars
        shimmer; each shimmering star carries TWO oscillators
        whose speeds are deliberately un-matched, so their
        combined interference never repeats — the twinkle never
@@ -351,11 +351,15 @@
           const a = px[i + 3];
           const bright = Math.max(px[i], px[i + 1], px[i + 2]);
           if (a > 25 && bright >= MIN_BRIGHT) {
+            const r0 = px[i], g0 = px[i + 1], b0 = px[i + 2];
+            /* Luma keeps the star's brightness; chroma gets the boost. */
+            const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+            const sat = v => Math.max(0, Math.min(255, lum + (v - lum) * SAT_BOOST));
             stars.push({
               nx: x / sc.width, ny: y / sc.height,
               r: 0.55 + (bright - MIN_BRIGHT) / (255 - MIN_BRIGHT) * 2.1,
               b: bright,
-              cr: px[i], cg: px[i + 1], cb: px[i + 2],
+              cr: sat(r0), cg: sat(g0), cb: sat(b0),
               ...twinkleProps()
             });
           }
