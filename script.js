@@ -581,46 +581,6 @@
 
     /* ========================================================
        SECTION 7: THE RENDER LOOP — one frame of the cosmos
-
-       WHAT IT DOES: runs as fast as the display allows. Every
-       frame:
-         1. Glides flick momentum (both cameras, via the funnel).
-         2. Applies the PARTED IDLE CHOREOGRAPHY — ONLY while
-            the motion damper has travel ON (SECTION 5): stars
-            stream horizontally, diamonds march a slight (~14°)
-            diagonal.
-         3. Paints the void black.
-         4. Draws the three star bands: farthest first, each
-            shifted by (camera × parallax + its ACCUMULATED wind
-            distance), wrapped per star so motion never jolts
-            at borders.
-         5. Rotates into lattice space and draws the diamonds.
-
-       *** WHY WIND IS ACCUMULATED, NOT COMPUTED ***
-       The wind distance cannot be "time × speed" here, because
-       pausing travel must FREEZE the sky where it stands. Time
-       never stops, so the wind accumulates its own odometer
-       (windAcc, below) — one tick per frame while travel is ON.
-       Pausing simply halts the odometer: no star ever snaps
-       back.
-
-       WHAT SURVIVES THE PAUSE: hue-shifting (SECTION 3), star
-       twinkle (the shimmer signal below — local brightness),
-       drag/flick/arrows (user-initiated), and the whole UI.
-
-       CRITICAL DIALS:
-         DRIFT_STARS (0.070) .... shared tide, px per 60fps-frame.
-         DRIFT_DIAMOND (0.110) .. *** THE DIAMOND MARCH DIAL ***.
-                                   Its rank (between mid and near
-                                   wind) IS the depth illusion —
-                                   preserve it.
-         DIAGONAL (0.25) ........ steepness of the diamond march
-                                  (dy/dx ≈ 0.25 ≈ 14°). Raise for
-                                  a steeper march.
-       All movement is priced per real millisecond (dtF), so fast
-       displays and frame hitches never speed or jolt the sky.
-       Nothing here changes when the Archive is open — the glass
-       pane alone veils the field; the sky never dims or slows.
        ======================================================== */
     const DRIFT_STARS   = 0.070;
     const DRIFT_DIAMOND = -0.125;
@@ -694,11 +654,12 @@
       /* Idle choreography — pays no counterweight tax, and runs
          ONLY while the motion damper has travel ON. */
       if (travelOn) {
-        camS.x += DRIFT_STARS * dtF;          // stars: horizontal tide
-        windAcc.far  += WIND.far  * dtSec;    // each band's own wind,
-        windAcc.mid  += WIND.mid  * dtSec;    // ticked as distance
-        windAcc.near += WIND.near * dtSec;
-       const mdx = DRIFT_DIAMOND * dtF * (TILE_W / 190) //speed equal from mobile to desktop
+        const SCALE = TILE_W / 190;               // one clock for the whole sky
+        camS.x += DRIFT_STARS * dtF * SCALE;      // stars: horizontal tide
+        windAcc.far  += WIND.far  * dtSec * SCALE;
+        windAcc.mid  += WIND.mid  * dtSec * SCALE;
+        windAcc.near += WIND.near * dtSec * SCALE;
+        const mdx = DRIFT_DIAMOND * dtF * SCALE;  // diamonds: diagonal
         const mdy = mdx * DIAGONAL;
         const [llx, lly] = toLattice(mdx, mdy);
         camL.x += llx; camL.y += lly;
