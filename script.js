@@ -620,7 +620,7 @@
        ======================================================== */
     const DRIFT_STARS   = 0.070;
     const DRIFT_DIAMOND = 0.210;
-    const DIAGONAL      = 0.40;
+    const DIAGONAL      = 0.60;
 
     /* The wind odometers — one accumulated distance per band.
        (See the "WHY WIND IS ACCUMULATED" note above.) */
