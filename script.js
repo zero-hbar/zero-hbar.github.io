@@ -285,7 +285,7 @@
     const MIN_BRIGHT    = 33;
     const MAX_PER_LAYER = 408;
     const TWINKLE_CHANCE = 0.60;
-    const SAT_BOOST     = 2.0;   // 1.0 = true photo color; 2.0 = vivid, risks neon
+    const SAT_BOOST     = 1.0;   // 1.0 = true photo color; 2.0 = vivid, risks neon
     const STAR_AREA_REF = 1280 * 720; // Star Density Reference
 
     const layers = { near: [], mid: [], far: [] };
