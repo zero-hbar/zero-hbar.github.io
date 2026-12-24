@@ -451,16 +451,6 @@
          3. SATURATION 33–100%, LIGHTNESS 25–80%.
        Hue-shifting is LOCAL motion (color), so it continues
        even when the motion damper pauses travel.
-
-       CRITICAL DIALS:
-         * 30 (below, in baseHue) *** THE COLOR-SPEED DIAL *** —
-           the upper bound of hue drift in degrees/second.
-           The lower bound is the "4 +" beside it.
-         45 (in colorOf) ........ blink sensitivity. Lower =
-                                  fussier tiles, blink more often.
-         50 + rand()*70 ......... blink jump distance, in degrees.
-         33 + rand()*67 ......... saturation range (floor, spread).
-         25 + rand()*55 ......... lightness range.
        ======================================================== */
     const FULL_CIRCLE = 360;
 
