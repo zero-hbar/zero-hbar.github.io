@@ -363,7 +363,7 @@ body.open .glyph-bars span:last-child {
 #motionBtn .xmark { display: none; }
 #motionBtn.motion-off .xmark { display: inline; }
 
-/* The same faint halo appears while automatic motion is on. */
+/* A faint halo appears while automatic motion is on. */
 #motionBtn:not(.motion-off) {
   border-color: rgba(160, 190, 255, .9);
   box-shadow: 0 0 12px rgba(120, 160, 255, .35);
