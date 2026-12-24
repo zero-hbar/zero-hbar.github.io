@@ -84,7 +84,7 @@
     },
 
     "business-design": {
-      title: "Business Solutions",
+      title: "Business Design",
       intro: "",
       archiveSection: "graphic-design"
     },
