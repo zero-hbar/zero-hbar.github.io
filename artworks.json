@@ -349,14 +349,156 @@
     "alt": "Placeholder for Etching / Drypoint Study 05",
     "purchaseUrl": null
   },
- {
-    "id": "graphic-design-01",
-    "category": "graphic-design",
-    "title": "Logo 1",
-    "description": "Placeholder description for this print. Replace these sentences with details about the work.",
+   {
+    "id": "logo-01",
+    "category": "logo",
+    "title": "A WORTHLESS ENDEAVOR",
+    "description": "A worthless logo for a worthless endeavor.",
     "thumbnail": "image/placeholder-artwork.svg",
     "image": "image/placeholder-artwork.svg",
-    "alt": "Logo for a specific business",
+    "alt": "A WORTHLESS ENDEAVOR Logo",
+    "purchaseUrl": null
+  },
+  {
+    "id": "logo-02",
+    "category": "logo",
+    "title": "Logo Study 02",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Logo Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "logo-03",
+    "category": "logo",
+    "title": "Logo Study 03",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Logo Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "logo-04",
+    "category": "logo",
+    "title": "Logo Study 04",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Logo Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "logo-05",
+    "category": "logo",
+    "title": "Logo Study 05",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Logo Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "business-design-01",
+    "category": "business-design",
+    "title": "Business Design Study 01",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Business Design Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "business-design-02",
+    "category": "business-design",
+    "title": "Business Design Study 02",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Business Design Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "business-design-03",
+    "category": "business-design",
+    "title": "Business Design Study 03",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Business Design Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "business-design-04",
+    "category": "business-design",
+    "title": "Business Design Study 04",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Business Design Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "business-design-05",
+    "category": "business-design",
+    "title": "Business Design Study 05",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Business Design Study 05",
+    "purchaseUrl": null
+  },
+
+  {
+    "id": "web-design-01",
+    "category": "web-design",
+    "title": "Web Design Study 01",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Web Design Study 01",
+    "purchaseUrl": null
+  },
+  {
+    "id": "web-design-02",
+    "category": "web-design",
+    "title": "Web Design Study 02",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Web Design Study 02",
+    "purchaseUrl": null
+  },
+  {
+    "id": "web-design-03",
+    "category": "web-design",
+    "title": "Web Design Study 03",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Web Design Study 03",
+    "purchaseUrl": null
+  },
+  {
+    "id": "web-design-04",
+    "category": "web-design",
+    "title": "Web Design Study 04",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork-alt.svg",
+    "image": "image/placeholder-artwork-alt.svg",
+    "alt": "Placeholder for Web Design Study 04",
+    "purchaseUrl": null
+  },
+  {
+    "id": "web-design-05",
+    "category": "web-design",
+    "title": "Web Design Study 05",
+    "description": "Placeholder description for this design. Replace these sentences with details about the work.",
+    "thumbnail": "image/placeholder-artwork.svg",
+    "image": "image/placeholder-artwork.svg",
+    "alt": "Placeholder for Web Design Study 05",
     "purchaseUrl": null
   }
 ]
