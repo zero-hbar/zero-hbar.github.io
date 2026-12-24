@@ -869,7 +869,7 @@
 (() => {
   "use strict";
 
-  const returnSections = ["photographs", "printmaking"];
+  const returnSections = ["photographs", "printmaking", "graphic-design"];
   const sectionId = window.location.hash.slice(1);
 
   /* Do nothing on ordinary visits or unrecognized fragments. */
