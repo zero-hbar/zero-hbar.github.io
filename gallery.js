@@ -75,13 +75,13 @@
       title: "Etching / Drypoint",
       intro: "",
       archiveSection: "printmaking"
-    }
+    },
 
     "graphic-design": {
       title: "Grahpic Design",
       intro: "",
       archiveSection: "graphic-design"
-    }
+    },
   };
 
   /* ------------------------------------------------------------
