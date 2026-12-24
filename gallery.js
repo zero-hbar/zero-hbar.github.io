@@ -77,11 +77,23 @@
       archiveSection: "printmaking"
     },
 
-    "graphic-design": {
-      title: "Grahpic Design",
+    "logo": {
+      title: "Logos & Icons",
       intro: "",
-      archiveSection: "graphic-design"
+      archiveSection: "Graphic Design"
     },
+
+    "business-design": {
+      title: "Business Solutions",
+      intro: "",
+      archiveSection: "Graphic Design"
+    },
+
+    "web-design": {
+      title: "Web Design",
+      intro: "",
+      archiveSection: "Graphic Design"
+    }
   };
 
   /* ------------------------------------------------------------
