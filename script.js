@@ -286,6 +286,7 @@
     const MAX_PER_LAYER = 408;
     const TWINKLE_CHANCE = 0.60;
     const SAT_BOOST     = 1.6;   // 1.0 = true photo color; 2.0 = vivid, risks neon
+    const STAR_AREA_REF = 1280 * 720; // Star Density Reference
 
     const layers = { near: [], mid: [], far: [] };
 
@@ -599,7 +600,12 @@
       const ox = camS.x * factor + acc * WIND_DIR.x;
       const oy = camS.y * factor + acc * WIND_DIR.y;
 
-      for (let k = 0; k < list.length; k++) {
+    /* Thin the sky on small screens: keep a fraction of the band,
+     brightest first — the faint tail stays home. */
+      const keep = Math.min(1, (vw * vh) / STAR_AREA_REF);
+      const nDraw = Math.ceil(list.length * keep);
+
+      for (let k = 0; k < nDraw; k++) {
         const st = list[k];
 
         /* THE SHIMMER: two incommensurate oscillators interfere
@@ -918,8 +924,8 @@
 
    HOW TO ADJUST THE ROTATION SPEED:
    Change PREVIEW_INTERVAL below. The value is in milliseconds:
-     5000 = 5 seconds
-     8000 = 8 seconds
+    5000 = 5 seconds
+    8000 = 8 seconds
     10000 = 10 seconds
 
    HOW TO ADD OR REMOVE PREVIEWS:
