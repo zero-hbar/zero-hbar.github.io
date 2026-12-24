@@ -76,7 +76,6 @@
       intro: "",
       archiveSection: "printmaking"
     }
-    },
 
     "graphic-design": {
       title: "Grahpic Design",

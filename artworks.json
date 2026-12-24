@@ -1,4 +1,4 @@
-[  //STREET AND CITYSCAPE
+[ 
   {
     "id": "street-01",
     "category": "street",
@@ -49,7 +49,6 @@
     "alt": "Placeholder for Street Study 05",
     "purchaseUrl": null
   },
-// LANDSCAPE
   {
     "id": "landscape-01",
     "category": "landscape",
@@ -100,7 +99,6 @@
     "alt": "Placeholder for Landscape Study 05",
     "purchaseUrl": null
   },
-// MACRO WORLDS
   {
     "id": "macro-01",
     "category": "macro",
@@ -151,7 +149,6 @@
     "alt": "Placeholder for Macro Study 05",
     "purchaseUrl": null
   },
-// HORSES
   {
     "id": "horses-01",
     "category": "horses",
@@ -202,7 +199,6 @@
     "alt": "Placeholder for Horse Study 05",
     "purchaseUrl": null
   },
-// LITHOGRAPHY
   {
     "id": "lithography-01",
     "category": "lithography",
@@ -253,7 +249,6 @@
     "alt": "Placeholder for Lithography Study 05",
     "purchaseUrl": null
   },
-// RELIEF
   {
     "id": "relief-01",
     "category": "relief",
@@ -304,7 +299,6 @@
     "alt": "Placeholder for Relief Study 05",
     "purchaseUrl": null
   },
-// ETCHING
   {
     "id": "etching-drypoint-01",
     "category": "etching-drypoint",
@@ -354,8 +348,7 @@
     "image": "image/placeholder-artwork.svg",
     "alt": "Placeholder for Etching / Drypoint Study 05",
     "purchaseUrl": null
-  }
-// GRAPHIC DESIGN
+  },
  {
     "id": "graphic-design-01",
     "category": "graphic-design",
@@ -363,7 +356,7 @@
     "description": "Placeholder description for this print. Replace these sentences with details about the work.",
     "thumbnail": "image/placeholder-artwork.svg",
     "image": "image/placeholder-artwork.svg",
-    "alt": "Logo for a specefic business",
+    "alt": "Logo for a specific business",
     "purchaseUrl": null
   }
 ]
