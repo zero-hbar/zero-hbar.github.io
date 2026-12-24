@@ -80,19 +80,19 @@
     "logo": {
       title: "Logos & Icons",
       intro: "",
-      archiveSection: "Graphic Design"
+      archiveSection: "graphic-design"
     },
 
     "business-design": {
       title: "Business Solutions",
       intro: "",
-      archiveSection: "Graphic Design"
+      archiveSection: "graphic-design"
     },
 
     "web-design": {
       title: "Web Design",
       intro: "",
-      archiveSection: "Graphic Design"
+      archiveSection: "graphic-design"
     }
   };
 
