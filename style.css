@@ -97,12 +97,7 @@ body.prose-page { overflow: auto; }
    OVERLAYS — the glass pane, the white Observatory, the drawer
    ============================================================ */
 
-/* THE FULL-PAGE GLASS PANE — shown while the Observatory is open:
-   one sheet of smoked glass covering the ENTIRE viewport, the
-   same material as the drawer. The wordmark sits ON this glass
-   (its ink stays brilliant white against it). It blooms in
-   slightly before the white interior: glass laid down first,
-   then the paper pressed on. */
+/* THE FULL-PAGE GLASS PANE */
 #glass {
   position: fixed;
   inset: 0;                        /* full-bleed: covers the whole page */
@@ -367,6 +362,12 @@ body.open .glyph-bars span:last-child {
    Fill stays locked at 60% throughout. */
 #motionBtn .xmark { display: none; }
 #motionBtn.motion-off .xmark { display: inline; }
+
+/* The same faint halo appears while automatic motion is on. */
+#motionBtn:not(.motion-off) {
+  border-color: rgba(160, 190, 255, .9);
+  box-shadow: 0 0 12px rgba(120, 160, 255, .35);
+}
 
 /* ============================================================
    THE WORDMARK, bottom-left
